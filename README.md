@@ -45,11 +45,56 @@ These are responsibilities, not five agents that must always run in parallel. Be
 ## Codex files (planned)
 
 - `AGENTS.md`: shared repository instructions and working agreements.
-- `.codex/agents/*.toml`: focused agent role definitions, after verifying the format supported by the installed Codex version.
-- `.agents/skills/<skill-name>/SKILL.md`: reusable workflow instructions. Skills describe a task or workflow and can be shared across roles; they are not one file per agent.
+- `.codex/agents/<role>.toml`: focused project-scoped agent role definitions.
+- `.agents/skills/<skill-name>/SKILL.md`: reusable workflow instructions. Skills can be shared across roles; they are not one file per agent.
+- `.codex/config.toml`: optional project-level Codex settings, such as agent concurrency.
 - `README.md`: onboarding, workflow, setup, and contribution guide.
 
-Keep these files concise. Put detailed references or scripts alongside the skill that needs them. Review external skill material before adapting it.
+Keep files concise. Put detailed references or scripts alongside the skill that needs them. Review external skill material before adapting it.
+
+## Setup on another computer
+
+1. Get access to this private GitHub repository, install Git, and clone it:
+
+   ```sh
+   git clone https://github.com/AkashPolineni/loop-engineering.git
+   cd loop-engineering
+   ```
+
+2. Open this folder as the project in Codex. Codex reads the repo-level `AGENTS.md` automatically. Keep user-specific authentication, model choices, and machine paths in each person's own Codex settings; do not commit credentials.
+3. Put shared project skills under `.agents/skills/<skill-name>/SKILL.md`. Each skill needs YAML `name` and `description` front matter. Add `references/`, `scripts/`, or `assets/` only when that workflow needs them.
+4. Put project-scoped custom agent definitions in `.codex/agents/<agent-name>.toml`. Keep each role focused and state its write/read limits, expected handoff, and when it must ask the human.
+5. If the project needs a project-level concurrency setting, add it to `.codex/config.toml`. Keep personal settings in `~/.codex/config.toml`; avoid copying one person's absolute paths or account configuration to teammates.
+6. Start a new Codex session after setup, confirm the roles and skills are discoverable, and test on a small task before relying on the workflow.
+
+Typical project layout:
+
+```text
+loop-engineering/
+├── README.md
+├── AGENTS.md
+├── .codex/
+│   ├── config.toml
+│   └── agents/
+│       ├── researcher.toml
+│       ├── developer.toml
+│       └── reviewer.toml
+└── .agents/
+    └── skills/
+        ├── research/SKILL.md
+        ├── implementation/SKILL.md
+        ├── review/SKILL.md
+        └── release-prep/SKILL.md
+```
+
+`AGENTS.md`, agent TOML definitions, and skills serve different purposes: repository-wide rules, named roles, and reusable workflows. A skill is shared by workflows that need it; agents do not need one separate `SKILL.md` each. Codex also has built-in `default`, `worker`, and `explorer` agents; custom roles can be added only where they improve a repeatable workflow.
+
+## External workflow references
+
+- **Caveman:** [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman). The project includes a Caveman skill and optional tools for reducing verbose agent output and tool output. Review the upstream `SKILL.md` and license before adapting it. Start with concise, plain-language replies while preserving exact code, commands, errors, and important meaning. Measure total input/output tokens and task quality against a simple “be concise” instruction; do not assume a token-saving percentage.
+- **Karpathy autoresearch:** [karpathy/autoresearch](https://github.com/karpathy/autoresearch). Its `program.md` defines an agent's research instructions; the loop edits a bounded file, runs a fixed-budget experiment, measures a metric, and keeps or discards the change. This repository is for model-training research, not a general development lifecycle. Adapt the bounded change → repeatable check → evidence → keep/revert pattern to our projects; do not copy its training code or make autonomous changes to our shared judgment rules.
+
+These are references to inspect, not dependencies. The Loop Engineering project must retain human scope decisions, feedback, risk acceptance, and release approval.
 
 ## Project portfolio
 
@@ -74,7 +119,7 @@ The target is to prepare six projects for delivery during semester break. Before
 
 1. Add the selected team members and confirm this repository's visibility and access needs.
 2. Inventory existing repositories and choose the six-project portfolio and pilot.
-3. Verify Codex agent and skill formats; draft the base `AGENTS.md` and focused skills.
+3. Draft the base `AGENTS.md`, project-scoped agent TOML files, and focused skills.
 4. Use Antigravity to research the workflow and university research opportunity; save sources and recommendations.
 5. Run the workflow on the pilot, capture human feedback, and revise the kit.
 
