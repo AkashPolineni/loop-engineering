@@ -1,0 +1,3 @@
+[agents]
+# Three workers plus the coordinating session keeps parallel work reviewable.
+max_concurrent_threads_per_session = 3
