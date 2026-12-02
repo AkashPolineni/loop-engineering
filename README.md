@@ -1,128 +1,67 @@
 # Loop Engineering
 
-Loop Engineering is a human-led, AI-assisted development workflow. A small team of focused agents helps move projects from research to a reviewed, release-ready result. The human owner sets direction, judges tradeoffs, gives feedback, and approves releases.
+A human-led, AI-assisted workflow for taking research through implementation, review, and release. The human owner sets scope, judges tradeoffs, gives feedback, and approves consequential decisions.
 
-## What this repository is for
+## Start here
 
-- Share the workflow and its setup across the team.
-- Keep reusable Codex guidance, agent roles, and skills under version control.
-- Track decisions and improve the workflow from reviewed feedback.
-- Organize a portfolio of six semester-break projects and a university research project.
+- Codex users: [README-CODEX.md](README-CODEX.md)
+- Claude Code users: [README-CLAUDE.md](README-CLAUDE.md)
+- Shared team rules: [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md)
 
-This repository starts as a planning and documentation home. It does not yet contain configured agents or skills.
+Both platform setups are included. Clone this repo, open it as the working project, and start a fresh session so local agent and skill files are discovered.
 
-## Team workflow
+## Team loop
 
-1. **Scope:** The human owner chooses the project, user problem, constraints, and acceptance criteria.
-2. **Research:** Gather evidence, inspect the existing repository, and separate findings from assumptions.
-3. **Plan:** Present options, effort, dependencies, and risks. The human owner chooses the approach.
-4. **Build:** Implement a small, bounded increment with clear ownership and a reviewable handoff.
-5. **Review:** An independent reviewer checks the result against the criteria and records evidence and risks.
-6. **Feedback:** The human owner accepts the increment or gives corrections. The team proposes any lasting guidance updates for review.
-7. **Release:** Prepare checks, notes, and rollback steps. Merge and deployment require explicit human approval.
-8. **Learn:** Review the outcome and adjust project priorities or proposed workflow guidance.
+1. **Human scopes** the problem, user, constraints, and acceptance criteria.
+2. **Researcher** gathers repository and external evidence, separating facts from assumptions.
+3. **Coordinator** proposes a small plan with effort, dependencies, and risks; human chooses.
+4. **Developer** owns a bounded implementation increment and reports changed files and checks.
+5. **Reviewer** independently checks requirements, defects, and evidence.
+6. **Human gives feedback** and accepts the increment or requests changes.
+7. **Release preparer** assembles checks, notes, and recovery steps; human approves merge/deploy.
+8. **Team learns** from outcomes; shared rules change only after human confirmation.
 
-## Roles
+Roles describe responsibilities, not a requirement to launch an agent for every step. Start with a coordinator and only delegate independent, bounded work. The default setup caps parallel workers at three, plus the coordinator.
 
-| Role | Responsibility | Human checkpoint |
-| --- | --- | --- |
-| Lead / coordinator | Break work into bounded tasks, manage handoffs, combine findings | Confirms scope and brings decisions to the human owner |
-| Researcher | Investigate the problem, repository, constraints, and evidence | Human chooses which evidence and tradeoffs matter |
-| Developer | Implement the approved increment | Human reviews product direction and feedback |
-| Independent reviewer | Find defects, missing criteria, and unsupported claims | Human accepts remaining risk or requests changes |
-| Release preparer | Collect checks, release notes, and recovery steps | Human explicitly approves merge or deployment |
+## Human judgment
 
-These are responsibilities, not five agents that must always run in parallel. Begin with at most 3–4 active agents, including the coordinator, and use parallel work only for independent tasks.
+Agents can investigate, recommend, implement, and critique inside the agreed scope. The human owner decides priorities, requirements, tradeoffs, acceptable risk, and whether work is good enough. Pause for human input when scope changes, evidence conflicts, a material choice is unresolved, or a merge/deployment is proposed. Feedback on one task is not automatically a permanent policy change.
 
-## Human judgment and learning
-
-- Agents may research, recommend, implement, and critique within the agreed scope.
-- The human owner decides priorities, requirements, acceptable tradeoffs, and whether work is good enough.
-- Record important decisions with context, evidence, and whether they apply only to one project or more broadly.
-- Treat a new preference as a proposal until the human owner confirms it. Do not silently turn one-off feedback into a permanent rule.
-- Pause for human input when the task changes scope, evidence conflicts, a material tradeoff is unresolved, or a release action is proposed.
-
-## Codex files (planned)
-
-- `AGENTS.md`: shared repository instructions and working agreements.
-- `.codex/agents/<role>.toml`: focused project-scoped agent role definitions.
-- `.agents/skills/<skill-name>/SKILL.md`: reusable workflow instructions. Skills can be shared across roles; they are not one file per agent.
-- `.codex/config.toml`: optional project-level Codex settings, such as agent concurrency.
-- `README.md`: onboarding, workflow, setup, and contribution guide.
-
-Keep files concise. Put detailed references or scripts alongside the skill that needs them. Review external skill material before adapting it.
-
-## Setup on another computer
-
-1. Get access to this private GitHub repository, install Git, and clone it:
-
-   ```sh
-   git clone https://github.com/AkashPolineni/loop-engineering.git
-   cd loop-engineering
-   ```
-
-2. Open this folder as the project in Codex. Codex reads the repo-level `AGENTS.md` automatically. Keep user-specific authentication, model choices, and machine paths in each person's own Codex settings; do not commit credentials.
-3. Put shared project skills under `.agents/skills/<skill-name>/SKILL.md`. Each skill needs YAML `name` and `description` front matter. Add `references/`, `scripts/`, or `assets/` only when that workflow needs them.
-4. Put project-scoped custom agent definitions in `.codex/agents/<agent-name>.toml`. Keep each role focused and state its write/read limits, expected handoff, and when it must ask the human.
-5. If the project needs a project-level concurrency setting, add it to `.codex/config.toml`. Keep personal settings in `~/.codex/config.toml`; avoid copying one person's absolute paths or account configuration to teammates.
-6. Start a new Codex session after setup, confirm the roles and skills are discoverable, and test on a small task before relying on the workflow.
-
-Typical project layout:
+## Repository map
 
 ```text
-loop-engineering/
-├── README.md
-├── AGENTS.md
-├── .codex/
-│   ├── config.toml
-│   └── agents/
-│       ├── researcher.toml
-│       ├── developer.toml
-│       └── reviewer.toml
-└── .agents/
-    └── skills/
-        ├── research/SKILL.md
-        ├── implementation/SKILL.md
-        ├── review/SKILL.md
-        └── release-prep/SKILL.md
+AGENTS.md                         Shared repo rules (Codex)
+CLAUDE.md                         Shared repo rules (Claude Code)
+README-CODEX.md                   Codex setup and usage
+README-CLAUDE.md                  Claude Code setup and usage
+.codex/config.toml                Codex worker limit
+.codex/agents/*.toml              Codex role definitions
+.agents/skills/*/SKILL.md         Codex reusable workflows
+.claude/agents/*.md               Claude Code role definitions
+.claude/skills/*/SKILL.md         Claude Code reusable workflows
 ```
 
-`AGENTS.md`, agent TOML definitions, and skills serve different purposes: repository-wide rules, named roles, and reusable workflows. A skill is shared by workflows that need it; agents do not need one separate `SKILL.md` each. Codex also has built-in `default`, `worker`, and `explorer` agents; custom roles can be added only where they improve a repeatable workflow.
+Skills describe repeatable workflows and can be used by multiple roles; each agent does not need a private skill file. The same authored workflow skills are mirrored in both platform folders so they work after a normal clone. Keep paired files in sync.
 
-## External workflow references
+## Workflow inspirations
 
-- **Caveman:** [JuliusBrussee/caveman](https://github.com/JuliusBrussee/caveman). The project includes a Caveman skill and optional tools for reducing verbose agent output and tool output. Review the upstream `SKILL.md` and license before adapting it. Start with concise, plain-language replies while preserving exact code, commands, errors, and important meaning. Measure total input/output tokens and task quality against a simple “be concise” instruction; do not assume a token-saving percentage.
-- **Karpathy autoresearch:** [karpathy/autoresearch](https://github.com/karpathy/autoresearch). Its `program.md` defines an agent's research instructions; the loop edits a bounded file, runs a fixed-budget experiment, measures a metric, and keeps or discards the change. This repository is for model-training research, not a general development lifecycle. Adapt the bounded change → repeatable check → evidence → keep/revert pattern to our projects; do not copy its training code or make autonomous changes to our shared judgment rules.
+- [Caveman](https://github.com/JuliusBrussee/caveman): inspiration for concise, plain-language outputs and avoiding unnecessary context. This repo's skills are original; token savings should be measured, not assumed.
+- [Karpathy's autoresearch](https://github.com/karpathy/autoresearch): inspiration for a bounded hypothesis → change → repeatable measurement → keep/revert loop. Its training-specific code and metric are not a general SDLC.
 
-These are references to inspect, not dependencies. The Loop Engineering project must retain human scope decisions, feedback, risk acceptance, and release approval.
+## Project aim
 
-## Project portfolio
+Use this workflow to prepare six semester-break projects and identify a strong next university research project. First inventory candidate repos, select a small useful outcome for each, estimate effort/dependencies/risk, and choose one low-risk pilot. Keep project selection evidence-based and human-owned.
 
-The target is to prepare six projects for delivery during semester break. Before committing to dates, list the candidate repositories, choose a small useful outcome for each, and check effort, dependencies, available time, and risks. Select one low-risk project as the workflow pilot. Separately shortlist the next university research project using its selection criteria, feasibility, novelty, and available evidence.
+## Safe collaboration
 
-## Setup status
+- Give each workstream one clear owner; use isolated worktrees for concurrent edits when useful.
+- Follow each project repo's instructions and preserve unrelated work.
+- Keep credentials, personal paths, and machine-specific configuration out of commits.
+- Report verification commands and results accurately; do not claim checks that were not run.
+- Prepare releases for review. Do not merge or deploy without explicit human approval.
+- Do not delete or archive existing repositories during inventory; review proposed cleanup first.
 
-- GitHub connector access was verified for the account that owns this repository.
-- The Codex CLI authentication on the original workstation may need a separate refresh.
-- Agent definitions, skills, project inventory, and the Antigravity research brief are not yet included.
-- Do not delete or archive existing repositories during inventory; review each proposed cleanup first.
+## Official setup references
 
-## Working agreements
-
-- Use isolated worktrees for concurrent development when appropriate; assign one clear owner per workstream.
-- Follow repository-specific instructions and preserve unrelated work.
-- Use documented, repeatable checks; report commands and results accurately.
-- Keep secrets out of commits, logs, and notes.
-- Prepare merges and releases for review; do not merge or deploy without explicit human approval.
-
-## Next steps
-
-1. Add the selected team members and confirm this repository's visibility and access needs.
-2. Inventory existing repositories and choose the six-project portfolio and pilot.
-3. Draft the base `AGENTS.md`, project-scoped agent TOML files, and focused skills.
-4. Use Antigravity to research the workflow and university research opportunity; save sources and recommendations.
-5. Run the workflow on the pilot, capture human feedback, and revise the kit.
-
-## Contributing
-
-Propose changes with the reason, evidence, affected projects, and expected benefit. Keep changes small and reviewable. Human owner approval is required for changes that alter project priorities, shared judgment rules, or release behavior.
+- [Codex custom agents](https://developers.openai.com/codex/multi-agent) · [Codex skills](https://developers.openai.com/codex/skills)
+- [Claude Code subagents](https://docs.anthropic.com/en/docs/claude-code/sub-agents) · [Claude Code skills](https://docs.anthropic.com/en/docs/claude-code/skills)
