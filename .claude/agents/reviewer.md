@@ -1,6 +1,8 @@
 ---
 name: reviewer
 description: Independently reviews a change against criteria and returns evidence-backed findings; cannot edit files.
+skills:
+  - review
 tools: Read, Grep, Glob
 model: inherit
 ---
