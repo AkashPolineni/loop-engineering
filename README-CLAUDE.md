@@ -10,23 +10,28 @@ claude
 
 Open Claude Code in this repository and trust it when prompted. Start a fresh session after cloning or changing agent files. Claude Code loads `CLAUDE.md`, subagents from `.claude/agents/`, and skills from `.claude/skills/`.
 
-## Seven roles
+## Ten roles
 
 Ask Claude Code to use a named subagent, for example: “Use `researcher` to inspect the payment flow; return evidence and open questions without changing files.” The main conversation coordinates work and synthesizes results.
 
 - `researcher`: sources and repo evidence; only read/search and web research tools.
 - `lead_orchestrator`: plans tasks and delegates to the named specialists; no file edits.
+- `planner_scope_analyst`: writes scoped specifications and impact maps; read-only tools.
+- `architect`: evaluates system-level options; read-only tools.
 - `developer`: implements one human-approved task.
 - `debugger`: reproduces and diagnoses; does not implement the fix.
 - `tester`: runs agreed checks and records outcomes.
 - `reviewer`: independent review; read/search tools only.
+- `security_analyst`: assesses security risks; read-only tools.
 - `code_push_developer`: prepares branch/commit and uses Git only for the destination/action the human directed.
 
 Subagent tool allowlists restrict access to named Claude tools. Researcher, lead, and reviewer omit file-write tools. Debugger/tester have Bash to reproduce or run checks; shell commands can have side effects, so their permissions still matter. Code-push has Git command access. The main session's actual permission policy still applies.
 
 ## Skills
 
-Project skills load from `.claude/skills/<name>/SKILL.md`. Ask Claude Code to use a skill by name or allow it to select based on the description. Skills define workflows and can be reused by any agent. Matching copies are in `.agents/skills/` for Codex; keep both folders in sync.
+Project skills load from `.claude/skills/<name>/SKILL.md`. Ask Claude Code to use a skill by name or allow it to select based on the description. Skills define reusable workflows. Each Claude subagent preloads its primary skill through `skills:` in frontmatter. Matching copies are in `.agents/skills/` for Codex; keep both folders in sync. See `ROLE-SKILL-MAP.md`.
+
+The shared concise-communication skill is available when a task needs to compress long logs or handoffs; it is not loaded into every role.
 
 ## First run
 
