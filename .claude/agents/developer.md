@@ -1,6 +1,8 @@
 ---
 name: developer
 description: Implements one human-approved, bounded code or documentation task and reports verification.
+skills:
+  - implementation
 tools: Read, Grep, Glob, Edit, Write, Bash
 model: inherit
 ---
