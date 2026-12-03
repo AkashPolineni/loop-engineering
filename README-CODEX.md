@@ -7,34 +7,43 @@ git clone https://github.com/AkashPolineni/loop-engineering.git
 cd loop-engineering
 ```
 
-Open this folder in Codex and trust it when Codex asks. Start a fresh session after cloning or changing agent files. The repo includes `AGENTS.md`, `.codex/config.toml`, role TOMLs, and `.agents/skills/`.
+Open the folder as a project in Codex and trust it when prompted. Start a fresh session after cloning or changing agent files. Codex discovers repo guidance in `AGENTS.md`, project roles in `.codex/agents/`, and skills in `.agents/skills/`.
 
-## Use the roles
+## Seven roles
 
-Ask Codex to delegate a bounded task to `researcher`, `developer`, or `reviewer`. For example: “Have the researcher inspect the data pipeline and return evidence plus open questions. Do not edit files.” The coordinator remains responsible for task scope, handoffs, and summarizing results. Roles are available to Codex's multi-agent orchestration; they do not run as separate programs or require separate API keys.
+Ask Codex to delegate a bounded task to the named role. A role file gives its job, expected boundaries, and handoff format.
 
-- **researcher**: read-only investigation; returns sources, evidence, assumptions, and questions.
-- **developer**: implements only the approved task; reports files changed and verification.
-- **reviewer**: read-only independent review; reports findings by severity with file/line evidence.
+- `researcher`: inspect repos and sources; return evidence, gaps, and options.
+- `lead_orchestrator`: turn the human-approved goal into tasks, ownership, dependencies, and checkpoints.
+- `developer`: implement one approved task.
+- `debugger`: reproduce and diagnose a failure; return evidence and likely cause.
+- `tester`: run agreed checks and report commands, results, and gaps.
+- `reviewer`: independently inspect a diff and report evidence-backed findings.
+- `code_push_developer`: prepare branch/commit and push only to the destination the human directed.
 
-Codex discovers repository skills under `.agents/skills/<name>/SKILL.md`. Ask for a skill by name or let Codex select one from its description. Skills cover concise communication, research, implementation, experiment loops, review, and release preparation. They can be used by any role; they are not private agent personalities.
+Example: “Have `researcher` inspect the payment flow read-only. Then have `lead_orchestrator` propose bounded tasks; wait for my scope decision before implementation.” The coordinator remains responsible for synthesis. Roles are reusable agent definitions; they are not separate programs or accounts.
 
-## First run
+## Concurrency and permissions
 
-1. Give the coordinator a concrete task, acceptance criteria, and constraints.
-2. Use research before implementation when requirements or evidence are unclear.
-3. Confirm the plan as the human owner before broad or consequential changes.
-4. Have one developer own each write scope; delegate review separately after edits.
-5. Run the checks appropriate to the project and report actual results.
-6. Review release notes and recovery steps; the human approves merge/deploy.
+`.codex/config.toml` allows up to three spawned agents at once, excluding the coordinating session. Seven configured roles does not mean seven run concurrently.
 
-Parallel worker limit is three, excluding the coordinator. Keep work serial when tasks depend on each other or edit the same files. Personal model selection and credentials belong in personal Codex settings, not this repository.
+Codex subagents inherit the parent session's sandbox and approval settings. A custom role TOML cannot set its own `sandbox_mode` or approval policy. Therefore:
+
+- Choose a **read-only** parent permission mode when all delegated work must be read-only.
+- Choose a write-enabled parent mode for implementation, test commands, or Git operations.
+- In a mixed workflow, role instructions still guide researcher/reviewer behavior, but they are not per-agent security enforcement. Do not treat the reviewer role as technically read-only under a write-enabled parent session.
+
+The code-push developer must be told the approved remote/branch and action. No force push, merge, or deployment without explicit human approval.
+
+## Skills
+
+Codex discovers reusable skills under `.agents/skills/<name>/SKILL.md`. Skills cover concise communication, research, implementation, bounded experiments, review, and release preparation. Ask for a skill by name or let Codex select one from its description; skills may be used by multiple roles.
 
 ## Files
 
-- `AGENTS.md`: repo-wide working rules.
-- `.codex/agents/*.toml`: reusable role definitions.
-- `.codex/config.toml`: project worker limit.
-- `.agents/skills/*/SKILL.md`: task workflows shared across roles.
+- `AGENTS.md`: project-wide rules shared by Codex work.
+- `.codex/agents/*.toml`: one role per file.
+- `.codex/config.toml`: worker concurrency setting.
+- `.agents/skills/*/SKILL.md`: reusable workflows.
 
-Official references: [Codex agents](https://developers.openai.com/codex/multi-agent), [Codex skills](https://developers.openai.com/codex/skills).
+Official docs: [custom agents and inheritance](https://developers.openai.com/codex/multi-agent), [skills](https://developers.openai.com/codex/skills), [config reference](https://developers.openai.com/codex/config-reference).
