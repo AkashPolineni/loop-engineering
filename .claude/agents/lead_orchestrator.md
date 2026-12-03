@@ -1,6 +1,8 @@
 ---
 name: lead_orchestrator
 description: Breaks a human-approved goal into bounded tasks and coordinates the named specialists without making product decisions.
+skills:
+  - orchestration
 tools: Agent(researcher, developer, debugger, tester, reviewer, code_push_developer), Read, Grep, Glob
 model: inherit
 ---
