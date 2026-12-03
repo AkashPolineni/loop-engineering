@@ -1,6 +1,8 @@
 ---
 name: debugger
 description: Reproduces and diagnoses a reported software failure, returning evidence and likely causes without implementing a fix.
+skills:
+  - debugging
 tools: Read, Grep, Glob, Bash
 permissionMode: default
 model: inherit
