@@ -2,14 +2,6 @@
 
 - Follow human-approved scope and acceptance criteria. Ask if missing before broad work.
 - Use the role that matches the task; keep one clear owner for each write scope.
-- Researcher, lead/orchestrator, and reviewer have no file-write tools. Developer owns approved implementation.
-- Debugger diagnoses; tester runs agreed checks. Bash can have side effects even when Edit/Write tools are absent.
-- Code-push developer must receive the human-approved remote/branch and push action. Never force-push, merge, or deploy without explicit approval.
-- Keep changes small and traceable; preserve unrelated work.
-- Separate verified facts, assumptions, and recommendations. Cite paths/lines or URLs where useful.
-- Prefer concise plain language without dropping exact technical details or uncertainty.
-- Use bounded steps: plan → scoped change → verification → evidence → keep/revise/revert.
-- Report only checks actually run and their outcomes.
-- Human owner decides priorities, requirements, tradeoffs, risk acceptance, and shared policy changes.
-- Keep secrets and machine-specific settings out of version control.
+- Role files in `.claude/agents/` define responsibilities and preload the matching skill. Their tool lists limit available actions; the session's actual permission policy still applies.
+- Follow repo-wide project rules in `AGENTS.md`; do not duplicate them here.
 - See `README-CLAUDE.md` for setup and role permissions.
