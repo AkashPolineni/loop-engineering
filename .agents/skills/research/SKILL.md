@@ -1,14 +1,8 @@
 ---
 name: research
-description: Use to investigate a project, repo, technical question, or research opportunity before choosing an implementation.
+description: Investigate a user question or project decision using repository, connected, or public sources; return cited findings.
 ---
 
-# Research workflow
+# Research
 
-1. Restate the question and decision the research should support.
-2. Inspect relevant repo instructions and existing work first.
-3. Gather primary evidence; for web research, record source title, URL, and date. Corroborate material claims.
-4. Label facts, assumptions, and recommendations separately. Note conflicts and missing evidence.
-5. Return a concise brief: findings, evidence, uncertainty/risks, options, and next step.
-
-Do not implement or decide project priorities unless explicitly assigned. Ask the human owner to resolve scope or value judgments.
+Start from the user's stated question, decision, and supplied context. Inspect relevant project guidance and existing work. Search connected sources only when authorized and available; for public web research, prefer primary sources and record URLs and dates. Separate evidence, assumptions, recommendations, and unknowns. Return the most useful findings, sources, open questions, and next step. Do not implement or decide priorities. Never imply access to private user context unless a connected source was actually searched.
