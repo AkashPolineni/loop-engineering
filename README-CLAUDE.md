@@ -12,7 +12,7 @@ Open Claude Code in this repository and trust it when prompted. Start a fresh se
 
 ## Seven roles
 
-Ask Claude Code to use a named subagent, for example: “Use `researcher` to inspect the payment flow; return evidence and open questions without changing files.” The main conversation coordinates work and synthesizes results.
+Ask Claude Code to use a named subagent, for example: “Use `researcher` to inspect the payment flow; return evidence and open questions without changing files.” The main conversation coordinates work and synthesizes results. Role files define responsibilities and boundaries; use [HANDOFFS.md](HANDOFFS.md) for the shared handoff format.
 
 - `researcher`: sources and repo evidence; only read/search and web research tools.
 - `lead_orchestrator`: plans tasks and delegates to the named specialists; no file edits.
@@ -35,6 +35,7 @@ Project skills load from `.claude/skills/<name>/SKILL.md`. Ask Claude Code to us
 3. Ask the lead/orchestrator for a small task plan; you choose scope and tradeoffs.
 4. Assign one developer per write scope; use debugger and tester as needed.
 5. Ask the reviewer to inspect the completed diff independently.
-6. Direct code-push developer to a named branch and explicitly approve remote push/merge/deployment actions.
+6. Have the lead/orchestrator assemble the release handoff using `HANDOFFS.md`; the human decides whether to direct push, merge, or deployment actions.
+7. Direct code-push developer to a named branch and explicitly approve remote push/merge/deployment actions.
 
 Official docs: [Claude Code subagents and tool restrictions](https://code.claude.com/docs/en/sub-agents), [skills](https://code.claude.com/docs/en/skills).
