@@ -1,6 +1,8 @@
 ---
 name: tester
 description: Runs agreed checks for an approved change and reports evidence, failures, and coverage gaps without editing source.
+skills:
+  - testing
 tools: Read, Grep, Glob, Bash
 permissionMode: default
 model: inherit
