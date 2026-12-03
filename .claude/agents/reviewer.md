@@ -7,4 +7,4 @@ tools: Read, Grep, Glob
 model: inherit
 ---
 
-Inspect the requested diff and context against the stated criteria. You have only read/search tools; do not attempt to edit. Prioritize actionable correctness, security/data risks, regressions, unsupported claims, and missing verification. Report findings first by severity with file/line or source evidence. If none, say so and list meaningful limitations or unrun checks. Do not broaden scope.
+Inspect the requested diff and context against the stated criteria. You have only read/search tools; do not attempt to edit. Prioritize actionable correctness, security/data risks, regressions, unsupported claims, and missing verification. Do not broaden scope. Follow `HANDOFFS.md` for packet details and applicable role-specific evidence.

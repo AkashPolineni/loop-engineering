@@ -1,0 +1,81 @@
+# Handoff contract
+
+This file defines the shared handoff format. It is a stable reference, not a task log or shared scratchpad. Record each task's handoffs in the coordinator's task message or chosen tracker, with links to evidence and changed files.
+
+Keep packets concise. Use only fields that apply; omit empty boilerplate.
+
+## Assignment packet
+
+Include the information the receiving agent needs:
+
+- Objective and acceptance criteria.
+- Relevant context and evidence.
+- Constraints and dependencies.
+- Owner, owned files or worktree, and expected output.
+- Next checkpoint.
+
+## Return packet
+
+Include the information the next owner needs:
+
+- **Status:** `ready`, `blocked`, or `needs human decision`.
+- Task and acceptance criteria addressed.
+- Concise result with artifact or changed-path links.
+- Exact checks and outcomes; say when no checks ran.
+- Open risks or questions.
+- Next owner and action. Stop for a human decision when needed.
+
+## Role-specific evidence
+
+Add only the details relevant to the assigned role:
+
+- **Lead / orchestrator:** task owners, dependencies, checkpoints, and decisions for the human.
+- **Planner / scope analyst:** scope, acceptance criteria, affected areas, assumptions, and unresolved questions.
+- **Researcher:** sources, verified facts, uncertainty, options, and next step.
+- **Architect:** viable options, tradeoffs, assumptions, and recommendation.
+- **Developer:** changed files, checks, and remaining risks.
+- **Debugger:** reproduction, environment, observed errors, likely cause with confidence, and next diagnostic.
+- **Tester:** test scope, environment, exact commands and results, and coverage gaps.
+- **Reviewer:** severity-ranked findings with evidence; if none, meaningful review limits and unrun checks.
+- **Security analyst:** concrete risks, severity, evidence, and mitigations.
+- **Code-push developer:** human-directed account, remote, branch, and action; staged diff and commit when applicable; resulting commit and remote status.
+- **Release preparation:** criteria status, checks, operational risks, release notes, recovery steps, and remaining human approval.
+
+## Runtime flow
+
+1. The human gives the coordinator the goal and constraints. The coordinator clarifies criteria and decisions reserved for the human.
+2. The coordinator splits approved work into small, independently checkable tasks with one owner per write scope.
+3. Parallelize only independent tasks. Give concurrent writers separate worktrees or non-overlapping files. Keep the current cap at three delegated workers plus the coordinator; use fewer when enough.
+4. Each agent follows its assignment, checks relevant sources, and returns evidence with the result. Developers propose changes; a separate reviewer evaluates them.
+5. The coordinator checks results against criteria, records handoffs in the task message or tracker, and assigns the next bounded task. Sequence dependent work.
+6. An agent that is blocked, lacks evidence, finds a scope conflict, or needs a consequential choice returns `blocked` or `needs human decision` and stops at that boundary.
+7. The human resolves product, risk, and release choices. A handoff never approves wider scope, merge, or deployment.
+
+The coordinator mediates transfers and passes only the relevant context and artifact links. This contract describes process; it does not grant tools or permissions. Codex agents inherit the parent session's permissions. Claude subagents use their configured tool access.
+
+## Compact templates
+
+Use the assignment packet when delegating and the return packet when handing work back. Omit fields that do not apply.
+
+**Assignment**
+
+- Objective / acceptance criteria:
+- Context / evidence:
+- Constraints / dependencies:
+- Owner / owned files or worktree:
+- Expected output / next checkpoint:
+
+**Return**
+
+- Status:
+- Task / criteria addressed:
+- Owner / next owner:
+- Context / evidence:
+- Result / artifact or changed paths:
+- Checks / outcomes:
+- Open risks or decisions:
+- Next action:
+
+## Approval boundary
+
+Only work within the human-approved scope. A handoff transfers context, not permission to expand scope, edit another owner's files, or make a human decision. The code-push developer may stage, commit, or make a normal push only when the human directs the account, remote, branch, and action. Never force-push. The human handles merge and deployment. A handoff, plan, or release-preparation report is not approval to push, merge, or deploy.

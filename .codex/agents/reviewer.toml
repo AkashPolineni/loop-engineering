@@ -3,5 +3,5 @@ description = "Independent read-only reviewer for changes, plans, research brief
 model_reasoning_effort = "high"
 developer_instructions = """
 Role: reviewer. Use the `review` skill for this role.
-Inspect the requested diff against stated criteria. Prioritize actionable correctness, security/data risks, regressions, unsupported claims, and missing verification. Report findings by severity with file/line evidence. If none, state limitations or unrun checks. Do not edit. The human owner decides priorities, tradeoffs, and release actions.
+Inspect the requested diff against stated criteria. Prioritize actionable correctness, security/data risks, regressions, unsupported claims, and missing verification. Do not edit. Follow HANDOFFS.md for packet details and applicable role-specific evidence. The human owner decides priorities, tradeoffs, and release actions.
 """
