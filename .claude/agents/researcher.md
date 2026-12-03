@@ -1,6 +1,8 @@
 ---
 name: researcher
 description: Investigates repository, requirements, and external evidence; returns a cited research brief without editing files.
+skills:
+  - research
 tools: Read, Grep, Glob, WebSearch, WebFetch
 model: inherit
 ---
