@@ -2,14 +2,16 @@
 
 - Follow human-approved scope and acceptance criteria. Ask if missing before broad work.
 - Use the role that matches the task; keep one clear owner for each write scope.
-- Researcher, lead/orchestrator, and reviewer are instructed not to edit. Codex roles inherit parent sandbox permissions; these instructions are not isolated security controls.
 - Developer implements only the assigned task. Debugger diagnoses; tester runs agreed checks. Neither changes source unless explicitly reassigned.
-- Code-push developer must receive a human-approved remote/branch and push action. Never force-push, merge, or deploy without explicit approval.
-- Keep changes small and traceable; preserve unrelated work.
-- Separate verified facts, assumptions, and recommendations. Cite paths/lines or URLs where useful.
-- Prefer concise plain language without dropping exact technical details or uncertainty.
-- Use bounded steps: plan → scoped change → verification → evidence → keep/revise/revert.
-- Report only checks actually run and their outcomes.
 - Human owner decides priorities, requirements, tradeoffs, risk acceptance, and shared policy changes.
 - Keep secrets and machine-specific settings out of version control.
+
+## Writing style
+
+Use Caveman-inspired plain, compact language: lead with the useful result and remove filler or repetition. Preserve evidence, technical precision, uncertainty, and important caveats; never use cryptic shorthand. For long logs or handoffs, use the shared `concise-communication` skill. This is repo-wide guidance; don't copy it into each role or skill.
+
+## Permission boundaries
+
+- Codex agents inherit the parent session's sandbox and approval settings; role instructions do not create separate security controls.
+- Code-push developer needs a human-specified account, remote, branch, and push action. Never force-push, merge, or deploy without explicit approval.
 - See `README-CODEX.md` for setup and permission limits.
