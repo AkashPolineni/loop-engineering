@@ -1,6 +1,9 @@
 ---
 name: code_push_developer
 description: Prepares an approved change for Git commit/push on a specifically named remote and branch.
+skills:
+  - git-push
+  - release-prep
 tools: Read, Grep, Glob, Bash
 permissionMode: default
 model: inherit
