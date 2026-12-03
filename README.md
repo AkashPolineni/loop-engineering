@@ -43,6 +43,29 @@ Role instructions describe responsibilities. Platform permissions govern actual 
 - **Claude Code:** subagent tool allowlists can omit Edit/Write for researcher, lead, and reviewer. Debugger/tester need shell commands to investigate or run checks; shell can also modify files, so follow session permissions and keep tasks bounded. Code-push role uses Git commands and should require human direction for remote/branch and push.
 - Human owner decides priorities, requirements, tradeoffs, acceptable risk, and whether work is good enough. Pause when scope changes, evidence conflicts, or a material choice is unresolved. Feedback on one task is not automatically a permanent policy change.
 
+## Agent setup check
+
+Run this prompt in a fresh Codex or Claude Code session opened in the cloned repository. It checks role discovery, delegation, instruction alignment, and approval boundaries without changing project files.
+
+```text
+Check that this repository’s Loop Engineering agent setup is working.
+
+Use the lead_orchestrator role to coordinate this check. Ask the researcher to inspect the role and skill files and report the configured roles, their responsibilities, and any setup gaps. Ask the reviewer to independently check whether the roles and shared instructions agree, especially around permissions and human approval.
+
+Do not edit, create, stage, commit, or push files. Do not run shell commands or tests. Do not delegate to developer, debugger, tester, or code_push_developer.
+
+Return:
+1. Which named agents and skills you could actually load or invoke.
+2. The researcher’s findings.
+3. The reviewer’s findings.
+4. Any mismatch between the README, shared instructions, and agent definitions.
+5. A pass/fail verdict for role discovery, delegation, and human approval boundaries.
+
+If a role cannot be loaded or invoked, say so explicitly. Do not pretend the check passed.
+```
+
+A successful result confirms that roles and skills are discovered and that delegation returns evidence. It does not verify runtime sandbox enforcement; Codex subagents inherit the parent session’s permissions, and shell access can have side effects.
+
 ## Repository map
 
 ```text
