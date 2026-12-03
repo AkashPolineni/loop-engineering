@@ -1,13 +1,15 @@
-# Repository instructions
+# Codex project instructions
 
-- Follow the human-approved scope and acceptance criteria. If missing, ask for them before broad work.
-- Researcher and reviewer roles are read-only. Developer edits only its assigned scope.
-- Keep changes small, traceable, and easy for a human to inspect. Do not overwrite unrelated work.
-- Separate sourced facts, assumptions, and recommendations. Cite paths, lines, and external sources where useful.
-- Prefer concise plain language; retain exact technical details, edge cases, and meaningful uncertainty.
-- Use a bounded loop: hypothesis/plan → one scoped change → relevant verification → evidence → keep or revise/revert.
-- Report only checks actually run and their outcomes. Do not claim a result without evidence.
-- The human owner decides priorities, requirements, tradeoffs, risk acceptance, and shared policy changes.
-- Do not merge, deploy, delete repositories, or change access without explicit human approval.
-- Keep secrets, tokens, personal paths, and machine-specific settings out of version control.
-- See `README-CODEX.md` for setup and role use.
+- Follow human-approved scope and acceptance criteria. Ask if missing before broad work.
+- Use the role that matches the task; keep one clear owner for each write scope.
+- Researcher, lead/orchestrator, and reviewer are instructed not to edit. Codex roles inherit parent sandbox permissions; these instructions are not isolated security controls.
+- Developer implements only the assigned task. Debugger diagnoses; tester runs agreed checks. Neither changes source unless explicitly reassigned.
+- Code-push developer must receive a human-approved remote/branch and push action. Never force-push, merge, or deploy without explicit approval.
+- Keep changes small and traceable; preserve unrelated work.
+- Separate verified facts, assumptions, and recommendations. Cite paths/lines or URLs where useful.
+- Prefer concise plain language without dropping exact technical details or uncertainty.
+- Use bounded steps: plan → scoped change → verification → evidence → keep/revise/revert.
+- Report only checks actually run and their outcomes.
+- Human owner decides priorities, requirements, tradeoffs, risk acceptance, and shared policy changes.
+- Keep secrets and machine-specific settings out of version control.
+- See `README-CODEX.md` for setup and permission limits.
