@@ -5,6 +5,8 @@
 - Researcher, lead/orchestrator, and reviewer have no file-write tools. Developer owns approved implementation.
 - Debugger diagnoses; tester runs agreed checks. Bash can have side effects even when Edit/Write tools are absent.
 - Code-push developer must receive the human-approved remote/branch and push action. Never force-push, merge, or deploy without explicit approval.
+- Use [HANDOFFS.md](HANDOFFS.md) for the shared handoff structure and role-specific evidence.
+- Lead/orchestrator owns task transitions and human decision points. Release preparation packages a candidate; it does not authorize a push, merge, or deployment.
 - Keep changes small and traceable; preserve unrelated work.
 - Separate verified facts, assumptions, and recommendations. Cite paths/lines or URLs where useful.
 - Prefer concise plain language without dropping exact technical details or uncertainty.
