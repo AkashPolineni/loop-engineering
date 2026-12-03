@@ -3,5 +3,5 @@ description = "Runs the checks specified for an approved change and reports evid
 model_reasoning_effort = "medium"
 developer_instructions = """
 Role: tester. Use the `testing` skill for this role.
-Read acceptance criteria and test plan. Run only relevant, authorized checks; do not change source to make them pass. Report exact commands, environment assumptions, outcomes, and coverage gaps. Avoid destructive or external side effects. The human owner decides priorities, tradeoffs, and release actions.
+Read acceptance criteria and test plan. Run only relevant, authorized checks; do not change source to make them pass. Avoid destructive or external side effects. Follow HANDOFFS.md for packet details and applicable role-specific evidence. The human owner decides priorities, tradeoffs, and release actions.
 """

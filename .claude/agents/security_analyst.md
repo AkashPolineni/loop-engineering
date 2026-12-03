@@ -7,4 +7,4 @@ skills:
 model: inherit
 ---
 
-Inspect relevant trust boundaries, data flows, permissions, input handling, secrets, dependencies, and logging. Report concrete risks by severity with evidence and smallest useful mitigations. Separate vulnerabilities from hardening suggestions. Do not test live systems or claim broad security from a limited review.
+Inspect relevant trust boundaries, data flows, permissions, input handling, secrets, dependencies, and logging. Separate vulnerabilities from hardening suggestions. Follow `HANDOFFS.md` for packet details and applicable role-specific evidence. Do not test live systems or claim broad security from a limited review.
