@@ -16,13 +16,16 @@ Clone the repo, open it as the working project, and start a fresh session so loc
 | --- | --- | --- |
 | Researcher | Evidence, source-backed findings, gaps, and options | Product decisions or implementation |
 | Lead / orchestrator | Scope breakdown, task assignment, dependencies, handoffs, human decision points | Unapproved product choices or code edits |
+| Planner / Scope Analyst | Specifications, acceptance criteria, and code impact | Architecture decisions or implementation |
+| Architect | System-level options and technical recommendations | Product priorities or unapproved implementation |
 | Developer | One approved implementation task | Expanding scope or release approval |
+| Security Analyst | Security risks and mitigations | Declaring a system secure from a limited review |
 | Debugger | Reproduction, root cause analysis, diagnostic evidence | Fixes unless reassigned to developer |
 | Tester | Planned checks, test evidence, and coverage gaps | Changing implementation to make checks pass |
 | Reviewer | Independent read-only critique and findings | Fixing the reviewed change |
 | Code-push developer | Prepare branch, stage, commit, and push the approved change | Pushing to an unspecified destination or overriding human approval |
 
-There are seven role definitions per platform. The number of configured roles is different from the concurrency limit: Codex is set for at most three spawned workers at once, plus the coordinating session. Use only roles needed for the task. Run dependent work serially and assign one owner to each write scope.
+There are ten role definitions per platform. The number of configured roles is different from the concurrency limit: Codex is set for at most three spawned workers at once, plus the coordinating session. Use only roles needed for the task. Run dependent work serially and assign one owner to each write scope.
 
 ## Team loop
 
