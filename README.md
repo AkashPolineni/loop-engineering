@@ -7,12 +7,13 @@ A human-led, AI-assisted workflow for taking research through implementation, de
 - Codex users: [README-CODEX.md](README-CODEX.md)
 - Claude Code users: [README-CLAUDE.md](README-CLAUDE.md)
 - Shared team rules: [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md)
+- Shared handoff contract: [HANDOFFS.md](HANDOFFS.md)
 
 Clone the repo, open it as the working project, and start a fresh session so local agent and skill files are discovered.
 
 ## Team roles
 
-| Agent | Owns | Does not own |
+| Agent / responsibility | Owns | Does not own |
 | --- | --- | --- |
 | Researcher | Evidence, source-backed findings, gaps, and options | Product decisions or implementation |
 | Lead / orchestrator | Scope breakdown, task assignment, dependencies, handoffs, human decision points | Unapproved product choices or code edits |
@@ -20,20 +21,24 @@ Clone the repo, open it as the working project, and start a fresh session so loc
 | Debugger | Reproduction, root cause analysis, diagnostic evidence | Fixes unless reassigned to developer |
 | Tester | Planned checks, test evidence, and coverage gaps | Changing implementation to make checks pass |
 | Reviewer | Independent read-only critique and findings | Fixing the reviewed change |
-| Code-push developer | Prepare branch, stage, commit, and push the approved change | Pushing to an unspecified destination or overriding human approval |
+| Release preparation | Candidate summary, checks, risks, release notes, and recovery steps; normally coordinated by lead/orchestrator | Approval to push, merge, or deploy |
+| Code-push developer | Prepare branch, stage, commit, and push the approved change when directed | Pushing to an unspecified destination or overriding human approval |
 
-There are seven role definitions per platform. The number of configured roles is different from the concurrency limit: Codex is set for at most three spawned workers at once, plus the coordinating session. Use only roles needed for the task. Run dependent work serially and assign one owner to each write scope.
+There are seven role definitions per platform. Roles are responsibilities, not a requirement to launch seven agents. Codex is configured for at most three spawned workers plus the coordinating session: four sessions total when all worker slots are used. Use only the roles needed. Run dependent work serially and assign one owner to each write scope.
 
 ## Team loop
 
 1. **Human scopes** the user problem, constraints, and acceptance criteria.
 2. **Researcher** gathers repo and external evidence, separating facts from assumptions.
-3. **Lead / orchestrator** proposes small tasks, owners, dependencies, and risks; the human approves scope.
+3. **Lead / orchestrator** proposes bounded tasks, owners, dependencies, and risks; the human approves scope.
 4. **Developer** implements one bounded task.
 5. **Debugger and tester** diagnose behavior and run the agreed checks.
-6. **Reviewer** independently inspects the change and evidence.
-7. **Code-push developer** prepares the branch/commit/push handoff when requested; the human confirms destination and release actions.
-8. **Human gives feedback**; shared rules change only after human confirmation.
+6. **Reviewer** independently inspects the change and evidence, then reports findings.
+7. **Human reviews** the findings and decides whether to accept the increment or request changes.
+8. **Lead / orchestrator prepares** the release handoff using [HANDOFFS.md](HANDOFFS.md). The code-push developer prepares a specific branch/commit/push only when directed to the destination and action.
+9. **Human approves** any push, merge, or deployment action that requires approval.
+
+At every stage, use [HANDOFFS.md](HANDOFFS.md) to make status, evidence, checks, and open decisions clear. The lead/orchestrator remains responsible for synthesis; specialists provide stage-specific evidence.
 
 ## Permissions and human judgment
 
@@ -50,6 +55,7 @@ AGENTS.md                         Shared repo rules (Codex)
 CLAUDE.md                         Shared repo rules (Claude Code)
 README-CODEX.md                   Codex setup and usage
 README-CLAUDE.md                  Claude Code setup and usage
+HANDOFFS.md                       Shared stage handoffs and required evidence
 .codex/config.toml                Codex worker limit
 .codex/agents/*.toml              Seven Codex role definitions
 .agents/skills/*/SKILL.md         Codex reusable workflows
