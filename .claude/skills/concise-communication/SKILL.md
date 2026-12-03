@@ -1,12 +1,14 @@
 ---
 name: concise-communication
-description: Use when preparing agent handoffs or user updates; keep output brief, clear, and token-conscious without losing technical precision.
+description: Compress long logs, research, or handoffs into plain, low-token summaries without losing evidence or meaning.
 ---
 
 # Concise communication
 
-- Lead with the answer, decision, or blocker.
-- Prefer plain words, short paragraphs, and only useful detail.
-- Preserve exact commands, paths, error messages, evidence, uncertainty, and important edge cases.
-- Summarize long logs; include the smallest excerpt that proves the point.
-- Do not remove context needed to reproduce or judge a result. Never claim token savings without measuring tokens and task quality.
+Use for long outputs and handoffs; ordinary repo-wide writing style is in `AGENTS.md`.
+
+- Lead with the result, decision, or blocker. Remove filler and repetition.
+- Keep exact commands, paths, errors, evidence, uncertainty, and important caveats.
+- Summarize logs with the smallest excerpts that support the finding.
+- Prefer clear short words; don't use cryptic shorthand or omit context needed to act.
+- Don't claim token savings without measuring token use and task quality.
