@@ -4,7 +4,9 @@
 - Use the role that matches the task; keep one clear owner for each write scope.
 - Researcher, lead/orchestrator, and reviewer have no file-write tools. Developer owns approved implementation.
 - Debugger diagnoses; tester runs agreed checks. Bash can have side effects even when Edit/Write tools are absent.
-- Code-push developer must receive the human-approved remote/branch and push action. Never force-push, merge, or deploy without explicit approval.
+- Code-push developer may stage, commit, or make a normal push only when the human explicitly directs the action and names the remote and branch. Never force-push; merge and deployment are handled by the human.
+- Every stage handoff must use the required fields and role-specific evidence in [HANDOFFS.md](HANDOFFS.md).
+- Lead/orchestrator owns task transitions and human decision points. Release preparation packages a candidate; it does not authorize a push, merge, or deployment.
 - Keep changes small and traceable; preserve unrelated work.
 - Separate verified facts, assumptions, and recommendations. Cite paths/lines or URLs where useful.
 - Prefer concise plain language without dropping exact technical details or uncertainty.

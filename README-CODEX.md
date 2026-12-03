@@ -11,7 +11,7 @@ Open the folder as a project in Codex and trust it when prompted. Start a fresh 
 
 ## Seven roles
 
-Ask Codex to delegate a bounded task to the named role. A role file gives its job, expected boundaries, and handoff format.
+Ask Codex to delegate a bounded task to the named role. Role files define responsibilities and boundaries. Every result that moves between stages should use the required fields and role-specific evidence in [HANDOFFS.md](HANDOFFS.md).
 
 - `researcher`: inspect repos and sources; return evidence, gaps, and options.
 - `lead_orchestrator`: turn the human-approved goal into tasks, ownership, dependencies, and checkpoints.
@@ -25,7 +25,7 @@ Example: “Have `researcher` inspect the payment flow read-only. Then have `lea
 
 ## Concurrency and permissions
 
-`.codex/config.toml` allows up to three spawned agents at once, excluding the coordinating session. Seven configured roles does not mean seven run concurrently.
+`.codex/config.toml` allows up to three spawned workers at once, excluding the coordinating session: four sessions total when all three worker slots are used. Seven configured roles does not mean seven run concurrently.
 
 Codex subagents inherit the parent session's sandbox and approval settings. A custom role TOML cannot set its own `sandbox_mode` or approval policy. Therefore:
 
@@ -33,7 +33,7 @@ Codex subagents inherit the parent session's sandbox and approval settings. A cu
 - Choose a write-enabled parent mode for implementation, test commands, or Git operations.
 - In a mixed workflow, role instructions still guide researcher/reviewer behavior, but they are not per-agent security enforcement. Do not treat the reviewer role as technically read-only under a write-enabled parent session.
 
-The code-push developer must be told the approved remote/branch and action. No force push, merge, or deployment without explicit human approval.
+The code-push developer may stage, commit, or make a normal push only when the human explicitly directs the action and names the remote and branch. Never force-push; merge and deployment are handled by the human.
 
 ## Skills
 
@@ -42,6 +42,7 @@ Codex discovers reusable skills under `.agents/skills/<name>/SKILL.md`. Skills c
 ## Files
 
 - `AGENTS.md`: project-wide rules shared by Codex work.
+- `HANDOFFS.md`: shared stage handoffs and required evidence.
 - `.codex/agents/*.toml`: one role per file.
 - `.codex/config.toml`: worker concurrency setting.
 - `.agents/skills/*/SKILL.md`: reusable workflows.
