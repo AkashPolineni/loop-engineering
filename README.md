@@ -116,6 +116,25 @@ Edit the source files in your local clone. The paths below are repo-relative; us
 | Codex worker limit | `.codex/config.toml`. |
 | Platform setup steps | `README-CODEX.md` for Codex, `README-CLAUDE.md` for Claude Code; update this README when the shared overview or repo map changes. |
 
+### Project files vs. personal Codex files
+
+For a team workflow, keep shared setup inside the target project repository and commit it. A teammate gets those files by cloning or updating that repo. Files in a user's home directory are personal to that Codex installation/home and are not shared just by cloning this repo.
+
+| Scope | Codex settings | Custom agents | Instructions | Skills |
+| --- | --- | --- | --- | --- |
+| Project (shared with this repo) | `.codex/config.toml` | `.codex/agents/<role>.toml` | `AGENTS.md` at the repo root | `.agents/skills/<skill>/SKILL.md` |
+| Personal (one Codex home) | `~/.codex/config.toml` | `~/.codex/agents/<role>.toml` | `~/.codex/AGENTS.md` | `~/.agents/skills/<skill>/SKILL.md` |
+
+`~` means the current user's home directory. If `CODEX_HOME` is set, Codex uses that location instead of the default `~/.codex` for Codex-home files. Use the project paths for this team's shared roles, settings, and skills; don't put shared setup only in a personal folder. Codex custom agent definitions are TOML. `AGENTS.md` contains instructions; it is not an agent definition. Project config is loaded only when the project is trusted. See the [Codex config](https://developers.openai.com/codex/config-reference), [custom agent](https://developers.openai.com/codex/multi-agent), [instruction](https://developers.openai.com/codex/agents-md), and [skill](https://developers.openai.com/codex/skills) docs.
+
+### Run this setup on the right project
+
+- To check the setup repo itself, clone it, open the `loop-engineering` folder in Codex (or launch Codex from that folder), trust it when prompted, and start a fresh session.
+- To use the workflow on an application, add or merge the shared files into the **root of that application's repo**: `AGENTS.md`, `.codex/`, and `.agents/`; include `HANDOFFS.md` and `ROLE-SKILL-MAP.md` if the team will use them. Preserve and merge any files the application repo already has.
+- If the team also uses Claude Code, bring over the matching `CLAUDE.md`, `.claude/agents/`, and `.claude/skills/` files too. These are separate Claude Code files.
+- Then open the application repo itself in Codex or launch Codex from its root. Run the [end-to-end pilot check](#end-to-end-pilot-check) there with one small task. The pilot pauses for approval before creating a worktree or editing files.
+- Don't nest the application repo inside `loop-engineering` and expect its agent setup to load automatically. The setup must be at the root of the repo Codex is working in, or installed in that user's Codex-home locations.
+
 ### Make a change and share it
 
 1. Clone the repo and make one focused branch/worktree for the change.
