@@ -126,6 +126,27 @@ Edit the source files in your local clone. The paths below are repo-relative; us
 
 If a file’s purpose or mapping is unclear, check `ROLE-SKILL-MAP.md` and the platform setup guide before editing. Do not change account-level permissions or credentials through this repo.
 
+### Ready-to-use prompt for Codex
+
+Paste this into a fresh Codex session opened in the project repository. Replace `[describe the change]` with the requested change.
+
+```text
+I’m new to this Loop Engineering repo. Please make this change: [describe the change].
+
+First inspect README.md, README-CODEX.md, AGENTS.md, ROLE-SKILL-MAP.md, and the relevant role/skill files. Identify the exact source file or files for the requested change and briefly explain why those are the right locations.
+
+Then make the smallest necessary edit in this repository:
+- Shared rules belong in AGENTS.md and CLAUDE.md.
+- Role behavior belongs in the matching .codex/agents/<role>.toml and .claude/agents/<role>.md files.
+- Shared skill workflows belong in both .agents/skills/<skill>/SKILL.md and .claude/skills/<skill>/SKILL.md.
+- Update ROLE-SKILL-MAP.md and relevant setup docs if a role-to-skill mapping or setup path changes.
+- Use HANDOFFS.md for stable handoff rules and .codex/config.toml for the Codex worker limit.
+
+Preserve unrelated content and existing user changes. If the repository is not open or accessible, tell me how to open or clone it; do not create a separate copy elsewhere. Use direct repository/file editing tools when available. Use computer/browser control only if direct file access is unavailable and the required UI is already accessible; stop and tell me if sign-in or access is needed.
+
+Ask before making an ambiguous or broad change, changing permissions/authentication, or committing, pushing, merging, or publishing. Otherwise make the requested edit, then report the changed paths, any matching platform copies updated, and relevant validation performed. Do not claim validation you did not run.
+```
+
 ## Workflow inspirations
 
 - [Caveman](https://github.com/JuliusBrussee/caveman): concise plain-language output and less unnecessary context. Our skills are original; measure token use and task quality rather than assuming savings.
