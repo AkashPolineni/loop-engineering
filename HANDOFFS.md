@@ -11,7 +11,7 @@ Include the information the receiving agent needs:
 - Objective and acceptance criteria.
 - Relevant context and evidence.
 - Constraints and dependencies, including any time or iteration budget.
-- Owner, owned files or worktree, and expected output.
+- Owner, branch, dedicated worktree path, owned files, and expected output.
 - Next checkpoint.
 
 ## Return packet
@@ -44,12 +44,13 @@ Add only the details relevant to the assigned role:
 ## Runtime flow
 
 1. The human gives the coordinator the goal and constraints. The coordinator clarifies criteria and decisions reserved for the human.
-2. The coordinator splits approved work into small, independently checkable tasks with one owner per write scope.
-3. Parallelize only independent tasks. Give concurrent writers separate worktrees or non-overlapping files. Keep the current cap at three delegated workers plus the coordinator; use fewer when enough.
-4. Each agent follows its assignment, checks relevant sources, and returns evidence with the result. Developers propose changes; a separate reviewer evaluates them.
+2. The coordinator splits approved work into small, independently checkable tasks with one owner per write scope. For each coding task, the coordinator creates or selects a dedicated branch and worktree before implementation, starts one focused implementation session, and includes the branch and worktree path in the assignment.
+3. Parallelize only independent tasks, each in its own branch and worktree. Never have concurrent writers share a worktree; sequence tasks with overlapping files or decisions. A reviewer may inspect the task diff and worktree but must not edit. Route requested fixes to the same owner and worktree. Keep the current cap at three delegated workers plus the coordinator; use fewer when enough.
+4. Each agent follows its assignment in the task's branch and worktree, checks relevant sources, and returns evidence with the result. Developers propose changes; a separate reviewer evaluates them.
 5. The coordinator checks results against criteria, records handoffs in the task message or tracker, and assigns the next bounded task. Sequence dependent work.
 6. An agent that is blocked, lacks evidence, finds a scope conflict, or needs a consequential choice returns `blocked` or `needs human decision` and stops at that boundary.
 7. The human resolves product, risk, and release choices. A handoff never approves wider scope, merge, or deployment.
+8. After human-approved integration, run relevant checks on the integrated result and remove the finished worktree when no longer needed.
 
 The coordinator mediates transfers and passes only the relevant context and artifact links. This contract describes process; it does not grant tools or permissions. Codex agents inherit the parent session's permissions. Claude subagents use their configured tool access.
 
@@ -67,7 +68,7 @@ Use the assignment packet when delegating and the return packet when handing wor
 - Objective / acceptance criteria:
 - Context / evidence:
 - Constraints / dependencies (including any time or iteration budget):
-- Owner / owned files or worktree:
+- Owner / branch / worktree path / owned files:
 - Expected output / next checkpoint:
 
 **Return**
