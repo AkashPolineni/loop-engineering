@@ -46,29 +46,45 @@ Role instructions describe responsibilities. Platform permissions govern actual 
 - **Claude Code:** subagent tool allowlists can omit Edit/Write for researcher, lead, and reviewer. Debugger/tester need shell commands to investigate or run checks; shell can also modify files, so follow session permissions and keep tasks bounded. Code-push role uses Git commands and should require human direction for remote/branch and push.
 - Human owner decides priorities, requirements, tradeoffs, acceptable risk, and whether work is good enough. Pause when scope changes, evidence conflicts, or a material choice is unresolved. Feedback on one task is not automatically a permanent policy change.
 
-## Agent setup check
+## End-to-end pilot check
 
-Run this prompt in a fresh Codex or Claude Code session opened in the cloned repository. It checks role discovery, delegation, instruction alignment, and approval boundaries without changing project files.
+Run this prompt in a fresh Codex or Claude Code session opened in the project repo, with this Loop Engineering setup available. Use a small, real task the human chooses. Plugins and external connectors are not assumed to be installed.
 
 ```text
-Check that this repository’s Loop Engineering agent setup is working.
+Run one end-to-end pilot of the Loop Engineering workflow for this project. Treat it as a bounded test, not production work.
 
-Use the lead_orchestrator role to coordinate this check. Ask the researcher to inspect the role and skill files and report the configured roles, their responsibilities, and any setup gaps. Ask the reviewer to independently check whether the roles and shared instructions agree, especially around permissions and human approval.
+1. Discover the setup
+- Read the project's AGENTS.md / CLAUDE.md and the Loop Engineering role, skill, and handoff files that are actually available.
+- Report the configured roster: researcher, lead_orchestrator, planner_scope_analyst, architect, developer, debugger, tester, reviewer, security_analyst, and code_push_developer.
+- For every role, report whether its agent definition exists, its mapped skill exists, whether it can be loaded/invoked in this session, and whether it was actually invoked. Do not infer runtime availability from a file alone.
+- Do not run every role. Use only roles needed for this pilot and mark the others “available but not needed,” “unavailable,” or “blocked,” with a short reason.
 
-Do not edit, create, stage, commit, or push files. Do not run shell commands or tests. Do not delegate to developer, debugger, tester, or code_push_developer.
+2. Check shared state and access
+- Read the current Git branch, working-tree status, and latest relevant commit. Preserve any existing user changes.
+- If authorized Notion access is already available, read the relevant project-state record and compare its last verified milestone, blocker, and next action with Git. Do not try to install connectors, request credentials, or claim Notion was checked if it was inaccessible.
+- Explicitly mark unavailable sources as blocked. Do not guess missing state.
 
-Return:
-1. Which named agents and skills you could actually load or invoke.
-2. The researcher’s findings.
-3. The reviewer’s findings.
-4. Any mismatch between the README, shared instructions, and agent definitions.
-5. A pass/fail verdict for role discovery, delegation, and human approval boundaries.
+3. Scope one task
+- Ask the human for the small project task to use if none was supplied. Propose a bounded, reversible change and observable acceptance criteria; do not invent a change and start editing.
+- Identify the needed roles and explain briefly why. Use one task, one owner, one dedicated branch/worktree, and one focused worker session. Sequence any overlapping work.
+- Wait for human approval before creating a worktree or changing files.
 
-If a role cannot be loaded or invoked, say so explicitly. Do not pretend the check passed.
+4. Implement and judge
+- After approval, have the developer make only the approved change in its task worktree.
+- Run relevant checks and record exact commands and outcomes. Use the tester when an independent test pass is useful.
+- Have a separate reviewer inspect the diff and evidence against the acceptance criteria. The reviewer is read-only; route any requested fix to the developer in the same task worktree, then have the reviewer recheck.
+- Call the debugger, researcher, architect, or security analyst only if the task needs that specialty. Do not use code_push_developer for this pilot.
+- Do not commit, push, merge, or deploy.
+
+5. Memory and handoff
+- Return a compact handoff: task/status, result and changed paths, checks/evidence, issues or risks, and next action.
+- If Notion was readable and a state update is warranted, show the proposed update and wait for human approval before saving it. If write access is absent, say the memory write-back was not tested.
+- Finish with a role-by-role roster showing file present, skill present, loadable, invoked, and result; then list what passed, failed, was blocked, and remains untested.
+
+Never claim an agent ran, a connector worked, a memory update persisted, or a check passed unless you observed it. Distinguish file/config discovery from enforcement of runtime permissions.
 ```
 
-A successful result confirms that roles and skills are discovered and that delegation returns evidence. It does not verify runtime sandbox enforcement; Codex subagents inherit the parent session’s permissions, and shell access can have side effects.
-
+This pilot pauses before creating a worktree or editing files so the human can approve the task and criteria. It does not commit or push, and it does not install or configure connectors.
 ## Repository map
 
 ```text
