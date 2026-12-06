@@ -34,6 +34,17 @@ codex
 
 You can also open the cloned `loop-engineering` folder in the Codex app. Trust the project if prompted, then start a fresh session.
 
+## Run it in the ChatGPT desktop app
+
+You do not need the terminal. Open the ChatGPT desktop app, select **Codex** from the ChatGPT dropdown, then create or open a local project and select the repository folder. For an existing app, make that app repo the primary folder. Trust it if prompted and start a new Codex chat.
+
+For this pilot, choose **Local** first so the prompt can inspect the setup and wait for your approval before creating a worktree or editing files. After you approve a task, have Codex work in that task's dedicated worktree. The app also has a **Worktree** environment for starting an already-approved task in an isolated checkout.
+
+Put or merge `AGENTS.md`, `.codex/`, and `.agents/` at the root of the application repo. If you attach `loop-engineering` as a secondary folder for reference, Codex does not automatically discover its agent/config files there. A regular ChatGPT Project chat is not the same as a Codex chat for local code work. For Cloud tasks, the shared files need to be committed to the target repository and available to that cloud environment; files only in your local home directory are not shared remotely.
+
+Once the correct repo is open in Codex, paste the **End-to-end pilot check** from the main README. If Codex cannot access a role or Notion, the prompt should report it as unavailable rather than claim the check passed.
+
+
 For the full development loop on your own application, make the application repo the active Codex project. Add or merge `AGENTS.md`, `.codex/`, and `.agents/` into that repo's root; preserve any existing instructions or settings. If using Claude Code too, add the matching Claude files there. Then open the application repo (or run `codex` from its root), trust it if prompted, and paste the **End-to-end pilot check** from the Loop Engineering README. Pick a small task; the pilot waits for your approval before edits. A clone of the setup repo does not automatically configure a separate application repo.
 
 ## Ten roles
