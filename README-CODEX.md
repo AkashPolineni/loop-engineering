@@ -51,6 +51,8 @@ For the full development loop on your own application, make the application repo
 
 Ask Codex to delegate a bounded task to the named role. A role file gives its job, expected boundaries, and handoff format.
 
+Role files in the repository show the configured roster; they do not prove that a session loaded or can invoke those roles. After trusting the project and starting a fresh session, check the agents or delegation options exposed by that session, or ask it to invoke a named role on a small read-only task. Report a role as unavailable if the session does not expose it; do not infer runtime availability from files alone.
+
 - `researcher`: inspect repos and sources; return evidence, gaps, and options.
 - `lead_orchestrator`: turn the human-approved goal into tasks, ownership, dependencies, and checkpoints.
 - `planner_scope_analyst`: turn an idea or issue into a scoped brief, user stories, acceptance criteria, and impact map.
