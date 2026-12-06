@@ -1,6 +1,6 @@
 # Handoff contract
 
-This file defines the shared handoff format. It is a stable reference, not a task log or shared scratchpad. Record each task's handoffs in the coordinator's task message or chosen tracker, with links to evidence and changed files.
+This file defines the shared handoff format. It is a stable reference, not a task log or shared scratchpad. Keep task handoffs in the coordinator's task message or current tracker. Durable project state belongs in one dedicated Notion page per project; Git is authoritative for code, branches, commits, diffs, and checks. Notion summarizes verified state and links to Git evidence instead of duplicating task logs or code history.
 
 Keep packets concise. Use only fields that apply; omit empty boilerplate.
 
