@@ -102,6 +102,30 @@ README-CLAUDE.md                  Claude Code setup and usage
 
 Skills describe reusable workflows that roles can invoke; they are not one private skill file per agent. The same authored skills are mirrored in both platform folders. Keep paired files in sync.
 
+## Where to change files
+
+Edit the source files in your local clone. The paths below are repo-relative; use the matching file for the change, rather than editing a generated or cached copy.
+
+| Change | Edit these files |
+| --- | --- |
+| Shared project rules | `AGENTS.md` for Codex and `CLAUDE.md` for Claude Code. Keep shared workflow guidance aligned. |
+| A role’s responsibility or boundaries | `.codex/agents/<role>.toml` and `.claude/agents/<role>.md`. Update the matching role on both platforms. |
+| Role-to-skill mapping | `ROLE-SKILL-MAP.md` and the relevant role files. Keep the skill name and path valid on each platform. |
+| A reusable skill workflow | `.agents/skills/<skill>/SKILL.md` and its matching `.claude/skills/<skill>/SKILL.md`. Keep the authored content in sync. |
+| Handoff format and rules | `HANDOFFS.md`. |
+| Codex worker limit | `.codex/config.toml`. |
+| Platform setup steps | `README-CODEX.md` for Codex, `README-CLAUDE.md` for Claude Code; update this README when the shared overview or repo map changes. |
+
+### Make a change and share it
+
+1. Clone the repo and make one focused branch/worktree for the change.
+2. Edit the listed source file. For paired role or skill files, update both platform copies and the role-to-skill map if the mapping changed.
+3. Review `git diff` to confirm only the intended files changed. Keep secrets, tokens, and personal machine paths out.
+4. Start a fresh Codex or Claude Code session so it discovers the updated agent and skill files. Run the [end-to-end pilot check](#end-to-end-pilot-check) for workflow changes.
+5. Commit and push through the team’s approved Git workflow. Teammates should update their clone from the shared branch and start a fresh session before using the changes.
+
+If a file’s purpose or mapping is unclear, check `ROLE-SKILL-MAP.md` and the platform setup guide before editing. Do not change account-level permissions or credentials through this repo.
+
 ## Workflow inspirations
 
 - [Caveman](https://github.com/JuliusBrussee/caveman): concise plain-language output and less unnecessary context. Our skills are original; measure token use and task quality rather than assuming savings.
