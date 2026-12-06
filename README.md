@@ -96,7 +96,7 @@ README-CLAUDE.md                  Claude Code setup and usage
 .codex/config.toml                Codex worker limit
 .codex/agents/*.toml              Ten Codex role definitions
 .agents/skills/*/SKILL.md         Codex reusable workflows
-.claude/agents/*.md               Seven Claude Code role definitions
+.claude/agents/*.md               Ten Claude Code role definitions
 .claude/skills/*/SKILL.md         Claude Code reusable workflows
 ```
 
