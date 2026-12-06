@@ -85,6 +85,7 @@ Never claim an agent ran, a connector worked, a memory update persisted, or a ch
 ```
 
 This pilot pauses before creating a worktree or editing files so the human can approve the task and criteria. It does not commit or push, and it does not install or configure connectors.
+
 ## Repository map
 
 ```text
@@ -93,7 +94,7 @@ CLAUDE.md                         Shared repo rules (Claude Code)
 README-CODEX.md                   Codex setup and usage
 README-CLAUDE.md                  Claude Code setup and usage
 .codex/config.toml                Codex worker limit
-.codex/agents/*.toml              Seven Codex role definitions
+.codex/agents/*.toml              Ten Codex role definitions
 .agents/skills/*/SKILL.md         Codex reusable workflows
 .claude/agents/*.md               Seven Claude Code role definitions
 .claude/skills/*/SKILL.md         Claude Code reusable workflows
