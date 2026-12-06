@@ -9,6 +9,33 @@ cd loop-engineering
 
 Open the folder as a project in Codex and trust it when prompted. Start a fresh session after cloning or changing agent files. Codex discovers repo guidance in `AGENTS.md`, project roles in `.codex/agents/`, and skills in `.agents/skills/`.
 
+## Where these files live
+
+Use the project locations for shared Loop Engineering setup:
+
+- `AGENTS.md`: shared project instructions at the **root of the project repo**.
+- `.codex/config.toml`: settings for this trusted project, including its worker limit.
+- `.codex/agents/<role>.toml`: one Codex custom agent definition per role.
+- `.agents/skills/<skill>/SKILL.md`: reusable skills available in this project.
+
+Personal Codex locations are different: `~/.codex/config.toml`, `~/.codex/agents/<role>.toml`, `~/.codex/AGENTS.md`, and `~/.agents/skills/<skill>/SKILL.md`. These apply to your Codex home, not the whole team. If `CODEX_HOME` is set, it replaces the default `~/.codex` location for Codex-home files. Keep team setup in the project repo so it travels with that repo.
+
+`AGENTS.md` is Markdown instructions; custom Codex agent definitions are TOML. Claude Code uses separate files: `CLAUDE.md`, `.claude/agents/*.md`, and `.claude/skills/`. Don't put Codex custom-agent TOML files under Claude's folders.
+
+## Use it on this repo or your application
+
+To test the setup files in this repository:
+
+```sh
+git clone https://github.com/AkashPolineni/loop-engineering.git
+cd loop-engineering
+codex
+```
+
+You can also open the cloned `loop-engineering` folder in the Codex app. Trust the project if prompted, then start a fresh session.
+
+For the full development loop on your own application, make the application repo the active Codex project. Add or merge `AGENTS.md`, `.codex/`, and `.agents/` into that repo's root; preserve any existing instructions or settings. If using Claude Code too, add the matching Claude files there. Then open the application repo (or run `codex` from its root), trust it if prompted, and paste the **End-to-end pilot check** from the Loop Engineering README. Pick a small task; the pilot waits for your approval before edits. A clone of the setup repo does not automatically configure a separate application repo.
+
 ## Ten roles
 
 Ask Codex to delegate a bounded task to the named role. A role file gives its job, expected boundaries, and handoff format.
