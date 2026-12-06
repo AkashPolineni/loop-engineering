@@ -10,7 +10,7 @@ Include the information the receiving agent needs:
 
 - Objective and acceptance criteria.
 - Relevant context and evidence.
-- Constraints and dependencies.
+- Constraints and dependencies, including any time or iteration budget.
 - Owner, owned files or worktree, and expected output.
 - Next checkpoint.
 
@@ -18,7 +18,7 @@ Include the information the receiving agent needs:
 
 Include the information the next owner needs:
 
-- **Status:** `ready`, `blocked`, or `needs human decision`.
+- **Status:** `ready`, `changes_required`, `blocked`, or `needs human decision`.
 - Task and acceptance criteria addressed.
 - Concise result with artifact or changed-path links.
 - Exact checks and outcomes; say when no checks ran.
@@ -53,6 +53,11 @@ Add only the details relevant to the assigned role:
 
 The coordinator mediates transfers and passes only the relevant context and artifact links. This contract describes process; it does not grant tools or permissions. Codex agents inherit the parent session's permissions. Claude subagents use their configured tool access.
 
+## Correction and stop conditions
+
+- When review returns `changes_required`, include the specific findings and criteria they affect. Route them to the current owner, who fixes only those issues within scope, reports the changes and checks, and returns the work for review. Pass along only the relevant findings and context.
+- Stop when acceptance criteria pass (return `ready`); an assigned time or iteration budget is exhausted; another attempt is unlikely to make meaningful progress; or a human decision is needed. At the stop, report current status, evidence, remaining gap, and next action. Do not exceed a budget or make a human decision on the human's behalf.
+
 ## Compact templates
 
 Use the assignment packet when delegating and the return packet when handing work back. Omit fields that do not apply.
@@ -61,7 +66,7 @@ Use the assignment packet when delegating and the return packet when handing wor
 
 - Objective / acceptance criteria:
 - Context / evidence:
-- Constraints / dependencies:
+- Constraints / dependencies (including any time or iteration budget):
 - Owner / owned files or worktree:
 - Expected output / next checkpoint:
 

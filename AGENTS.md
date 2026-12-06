@@ -2,6 +2,7 @@
 
 - Follow human-approved scope and acceptance criteria. Ask if missing before broad work.
 - Use the role that matches the task; keep one clear owner for each write scope.
+- Use `HANDOFFS.md` for concise task packets, `changes_required` correction routing, and stop conditions; keep each handoff limited to relevant context and evidence.
 - Developer implements only the assigned task. Debugger diagnoses; tester runs agreed checks. Neither changes source unless explicitly reassigned.
 - Human owner decides priorities, requirements, tradeoffs, risk acceptance, and shared policy changes.
 - Keep secrets and machine-specific settings out of version control.
