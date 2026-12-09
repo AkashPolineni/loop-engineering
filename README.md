@@ -6,6 +6,8 @@ A human-led, AI-assisted workflow for taking research through implementation, de
 
 - Codex users: [README-CODEX.md](README-CODEX.md)
 - Claude Code users: [README-CLAUDE.md](README-CLAUDE.md)
+- Plugins, MCP servers, and Hermes: [README-PLUGINS.md](README-PLUGINS.md)
+- One prompt for setup, integration checks, and a local demo: [End-to-end pilot check](#end-to-end-pilot-check)
 - Shared team rules: [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md)
 
 Clone the repo, open it as the working project, and start a fresh session so local agent and skill files are discovered.
@@ -48,43 +50,65 @@ Role instructions describe responsibilities. Platform permissions govern actual 
 
 ## End-to-end pilot check
 
-Run this prompt in a fresh Codex or Claude Code session opened in the project repo, with this Loop Engineering setup available. Use a small, real task the human chooses. Plugins and external connectors are not assumed to be installed.
+Run this single prompt in a fresh Codex or Claude Code session opened at the target repository root. Read [plugin setup and prerequisites](README-PLUGINS.md) first; copying this repo does not install or authorize its integrations. Replace the input fields below. For this setup repo, the canonical record is [Loop Engineering — Project State](https://app.notion.com/p/42eaba6f04be81759fe8f909442fba0e); use the application's own record for another project.
 
 ```text
-Run one end-to-end pilot of the Loop Engineering workflow for this project. Treat it as a bounded test, not production work.
+Run one bounded end-to-end pilot of the Loop Engineering workflow. Treat it as local demo work, not production work. Check every selected integration with a real read-only operation before proposing implementation.
 
-1. Discover the setup
-- Read the project's AGENTS.md / CLAUDE.md and the Loop Engineering role, skill, and handoff files that are actually available.
+Inputs:
+- Target repository URL and local root: [fill in]
+- Canonical Notion project-state page URL: [fill in]
+- Drive project search terms: [fill in]
+- Demo/framework: minimal local task tracker with sample data, task creation, and completion toggling; React with Vite unless I specify another framework.
+- Figma file/frame URL: [fill in, or none]
+- Hermes scope: installation/setup status only; no provider configuration or model calls unless I separately approve them.
+
+1. Discover instructions and state
+- First read AGENTS.md / CLAUDE.md, README-CODEX.md or README-CLAUDE.md, README-PLUGINS.md, HANDOFFS.md, relevant role/skill files, and the canonical Notion page when accessible. Do not create a substitute state page to manufacture a pass.
+- Announce terminal commands before running them. Clearly flag approval requests and browser/sign-in steps requiring my attention. Do not print secrets.
+- Confirm the actual Git root, branch, working-tree status, latest relevant commit, and remote. Preserve unrelated changes. Flag Git/Notion differences and uncertain timestamps; Git is authoritative for code/checks. Do not resolve discrepancies by guessing or modifying shared state.
 - Report the configured roster: researcher, lead_orchestrator, planner_scope_analyst, architect, developer, debugger, tester, reviewer, security_analyst, and code_push_developer.
 - For every role, report whether its agent definition exists, its mapped skill exists, whether it can be loaded/invoked in this session, and whether it was actually invoked. Do not infer runtime availability from a file alone.
-- Do not run every role. Use only roles needed for this pilot and mark the others “available but not needed,” “unavailable,” or “blocked,” with a short reason.
+- Use only roles needed for this task. Request a developer and a separate read-only reviewer when available. Mark unused roles accordingly; if independent review cannot run, report it BLOCKED rather than call self-review independent.
 
-2. Check shared state and access
-- Read the current Git branch, working-tree status, and latest relevant commit. Preserve any existing user changes.
-- If authorized Notion access is already available, read the relevant project-state record and compare its last verified milestone, blocker, and next action with Git. Do not try to install connectors, request credentials, or claim Notion was checked if it was inaccessible.
-- Explicitly mark unavailable sources as blocked. Do not guess missing state.
+2. Verify integrations with read-only calls
+- GitHub: read the target repository's README through its configured connector/MCP. A local file read or account lookup alone is insufficient.
+- Notion: read the canonical project-state page. Record its link and any omitted/truncated content that limits the check.
+- Google Drive: search relevant project terms; refine a broad/empty search once if useful. Distinguish no relevant matches from an access failure or malformed query.
+- Context7: resolve the chosen framework/library and retrieve documentation relevant to the demo before using its APIs.
+- Screenrove: search for two relevant UI references, retrieve their images, and inspect them. Cite screen links and capture dates. Prefer Screenrove; do not use Mobbin. Use original copy and branding.
+- Linear: list teams and projects, following pagination where needed. Empty projects are not automatically a failure.
+- Sentry: list organizations, record each returned region URL, and list projects using that region. Do not guess the region or claim physical data residency was audited.
+- Figma: if a file URL is supplied, read that file/node using the Figma tools and their required session/skill workflow. If none is supplied, mark SKIPPED. Authentication/identity alone is not a file-read pass. Do not create a file just to get a URL.
+- Hermes: check command presence, version, and setup status without starting jobs, configuring providers, or spending model credits. Report installation and model readiness separately. If missing or no provider is connected, record the gap and stop at that boundary.
+- Use configured tools, not a substitute browser/CLI route that would hide a failing integration. If tools or authorization are unavailable, mark BLOCKED and continue independent read-only checks. Do not install/reconnect integrations without approval.
 
-3. Scope one task
-- Ask the human for the small project task to use if none was supplied. Propose a bounded, reversible change and observable acceptance criteria; do not invent a change and start editing.
-- Identify the needed roles and explain briefly why. Use one task, one owner, one dedicated branch/worktree, and one focused worker session. Sequence any overlapping work.
-- Wait for human approval before creating a worktree or changing files.
+3. Propose and wait
+- Propose the smallest local tracker with three sample tasks (one complete), a labeled new-task form, blank-title rejection, completion toggling, and a completion count. State that data resets on reload unless persistence is explicitly approved.
+- Define observable acceptance criteria: initial sample state; trimmed task creation and cleared input; empty/whitespace rejection; toggling in both directions with correct count; desktop and narrow layouts without horizontal overflow; successful production build; Playwright interactions, error inspection and screenshots; review; process cleanup.
+- List dependencies/installations, exact owned files, artifact location, task owner, isolation method, and verification commands. Use a dedicated branch/worktree for a repo change; an approved scratch directory is acceptable for a standalone demo.
+- Wait for my approval before implementation, worktree creation, or new installations. Report integration gaps so I can decide whether a partial pilot is useful.
 
-4. Implement and judge
-- After approval, have the developer make only the approved change in its task worktree.
-- Run relevant checks and record exact commands and outcomes. Use the tester when an independent test pass is useful.
-- Have a separate reviewer inspect the diff and evidence against the acceptance criteria. The reviewer is read-only; route any requested fix to the developer in the same task worktree, then have the reviewer recheck.
-- Call the debugger, researcher, architect, or security analyst only if the task needs that specialty. Do not use code_push_developer for this pilot.
-- Do not commit, push, merge, or deploy.
+4. Build and test after approval
+- Have the assigned developer build only the approved demo in its isolated location. Do not alter external records or unrelated files.
+- Install only agreed dependencies after approval and record resolved versions/lockfile. Run the appropriate production build/checks; record actual commands and exit results.
+- Start a local server bound to loopback. Record only processes you start so cleanup does not affect existing services.
+- Through the configured Playwright MCP, open the production preview in a separate tab/context; inspect rendering and sample state; reject blank/whitespace titles; add a padded title and verify trimming/input clearing; toggle completion on and off and verify counts.
+- Check desktop and narrow viewports, console/page errors, and failed network requests. Capture screenshots and inspect them. Save evidence in the tool's allowed output directory; copy to the approved artifact location if needed. If the MCP cannot run, report BLOCKED; a standalone script does not establish its functional pass.
+- Have a separate read-only reviewer inspect source/diff and evidence against every acceptance criterion. Route fixes to the same developer and location; rerun only checks justified by the changes. Label self-review explicitly if that is all that was possible.
+- In all outcomes, close only pilot tabs and stop processes you started; confirm the preview listener has stopped. Preserve evidence for review and state any cleanup still needed.
 
-5. Memory and handoff
-- Return a compact handoff: task/status, result and changed paths, checks/evidence, issues or risks, and next action.
-- If Notion was readable and a state update is warranted, show the proposed update and wait for human approval before saving it. If write access is absent, say the memory write-back was not tested.
-- Finish with a role-by-role roster showing file present, skill present, loadable, invoked, and result; then list what passed, failed, was blocked, and remains untested.
+5. Report evidence and limits
+- Report PASS / FAIL / BLOCKED / SKIPPED separately for every integration and every acceptance criterion, with the exact operation and supporting evidence.
+- PASS means the scoped operation succeeded. An empty authorized list can pass retrieval while finding no project/document. FAIL means an executed check contradicted expectations. BLOCKED means a prerequisite prevented it. SKIPPED means a conditional check was omitted with a reason.
+- Include source links, artifact paths, actual terminal commands/outcomes, dependency versions, review findings, role roster, limitations, and cleanup/rerun instructions. Distinguish historical evidence from this session's checks.
+- Show any proposed Notion state update and wait for approval before saving it; write-back is not part of this read-only integration check.
+- Never claim an agent ran, a connector worked, a memory update persisted, or a check passed without observed evidence. Do not infer runtime permission enforcement from role files.
 
-Never claim an agent ran, a connector worked, a memory update persisted, or a check passed unless you observed it. Distinguish file/config discovery from enforcement of runtime permissions.
+Do not purchase anything, modify external records, change shared instructions or access, install/configure providers, start Hermes jobs, or spend model credits without explicit approval. Do not commit, push, merge, or deploy as part of this pilot. A later explicit Git authorization must name the account, remote, branch, and action.
 ```
 
-This pilot pauses before creating a worktree or editing files so the human can approve the task and criteria. It does not commit or push, and it does not install or configure connectors.
+This prompt coordinates all selected integration checks and the approved demo; it cannot supply missing accounts, permissions, or a Figma URL. Read-only checks can complete with clearly reported gaps. It pauses before implementation or installations and leaves publication decisions to the human. See [setup and troubleshooting](README-PLUGINS.md#evidence-and-troubleshooting).
 
 ## Repository map
 
@@ -93,6 +117,7 @@ AGENTS.md                         Shared repo rules (Codex)
 CLAUDE.md                         Shared repo rules (Claude Code)
 README-CODEX.md                   Codex setup and usage
 README-CLAUDE.md                  Claude Code setup and usage
+README-PLUGINS.md                 Integration purposes, setup, checks, and troubleshooting
 .codex/config.toml                Codex worker limit
 .codex/agents/*.toml              Ten Codex role definitions
 .agents/skills/*/SKILL.md         Codex reusable workflows
@@ -115,6 +140,7 @@ Edit the source files in your local clone. The paths below are repo-relative; us
 | Handoff format and rules | `HANDOFFS.md`. |
 | Codex worker limit | `.codex/config.toml`. |
 | Platform setup steps | `README-CODEX.md` for Codex, `README-CLAUDE.md` for Claude Code; update this README when the shared overview or repo map changes. |
+| Plugin/MCP/Hermes setup and functional checks | `README-PLUGINS.md`; keep the single pilot prompt in this README linked and aligned. |
 
 ### Project files vs. personal Codex files
 

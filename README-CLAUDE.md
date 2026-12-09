@@ -1,5 +1,7 @@
 # Claude Code setup
 
+Read [plugin and integration setup](README-PLUGINS.md) for the selected tools and provider-specific Claude Code setup references. Then run the [single end-to-end pilot prompt](README.md#end-to-end-pilot-check). Supply the target repo, canonical Notion page, search terms, and an optional Figma URL. Use Claude-specific setup commands; `codex mcp` configures Codex only. Missing tools/access must be reported, not assumed to work.
+
 ## Clone and open
 
 ```sh
