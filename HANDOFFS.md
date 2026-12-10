@@ -8,9 +8,9 @@ Keep packets concise. Use only fields that apply; omit empty boilerplate.
 
 Include the information the receiving agent needs:
 
-- Objective and acceptance criteria.
+- Objective, acceptance criteria, and link to the confirmed scope and PRD or requirements revision. Include relevant requirement and feature IDs when present.
 - Relevant context and evidence.
-- Constraints and dependencies, including any time or iteration budget.
+- Constraints and dependencies, including the applicable time, retry, and token limits. Routine work defaults to 30 minutes and one focused fix and recheck for the same failure.
 - Owner, branch, dedicated worktree path, owned files, and expected output.
 - Next checkpoint.
 
@@ -21,7 +21,8 @@ Include the information the next owner needs:
 - **Status:** `ready`, `changes_required`, `blocked`, or `needs human decision`.
 - Task and acceptance criteria addressed.
 - Concise result with artifact or changed-path links.
-- Exact checks and outcomes; say when no checks ran.
+- Exact checks and outcomes, with evidence and required review links. Say when no checks ran.
+- Stop reason, remaining work, and budget usage when applicable. For experiments, include the baseline, result, recommendation and rationale, and the human decision or its pending status.
 - Open risks or questions.
 - Next owner and action. Stop for a human decision when needed.
 
@@ -66,8 +67,9 @@ Use the assignment packet when delegating and the return packet when handing wor
 **Assignment**
 
 - Objective / acceptance criteria:
+- Confirmed scope / requirements revision / relevant IDs:
 - Context / evidence:
-- Constraints / dependencies (including any time or iteration budget):
+- Constraints / dependencies / time, retry, and token limits:
 - Owner / branch / worktree path / owned files:
 - Expected output / next checkpoint:
 
@@ -78,7 +80,9 @@ Use the assignment packet when delegating and the return packet when handing wor
 - Owner / next owner:
 - Context / evidence:
 - Result / artifact or changed paths:
-- Checks / outcomes:
+- Checks / outcomes / required review links:
+- Stop reason / budget used / remaining work:
+- Experiment result / recommendation and rationale / human decision:
 - Open risks or decisions:
 - Next action:
 

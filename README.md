@@ -52,6 +52,21 @@ Role instructions describe responsibilities. Platform permissions govern actual 
 
 Run this single prompt in a fresh Codex or Claude Code session opened at the target repository root. Read [plugin setup and prerequisites](README-PLUGINS.md) first; copying this repo does not install or authorize its integrations. Replace the input fields below. For this setup repo, the canonical record is [Loop Engineering — Project State](https://app.notion.com/p/42eaba6f04be81759fe8f909442fba0e); use the application's own record for another project.
 
+### Results and closeout
+
+The expanded end-to-end pilot is on hold. The earlier [role-availability pilot](https://github.com/AkashPolineni/loop-engineering/commit/37b09ebee4658d690a604e4034b8c4a55bf8eb4c) provides partial evidence. Its results are recorded in [Project State](https://app.notion.com/p/42eaba6f04be81759fe8f909442fba0e).
+
+| Check | Recorded result |
+| --- | --- |
+| Earlier role-availability pilot | The project record reports ten roles invoked sequentially, independent review with no findings, and passing `git diff --check` and `git diff --cached --check`. |
+| Fresh session and automatic role loading | Unverified. The coordinator retained prior pilot history, and role invocations did not verify automatic loading of repository instructions. |
+| Selected integrations, demo build, Playwright checks, review, and cleanup for the expanded pilot | Pending a complete run and its evidence report. Report each item separately, including any blocked or skipped step. |
+| Workflow gates in the current revision | The [workflow PRD](PRD.md) and [handoff contract](HANDOFFS.md) define the checks. Runtime verification remains pending. Revisit GitHub gates if the pilot identifies a specific gap they can address. |
+
+When the pilot resumes, link its dated evidence report here. Record the tested revision, per-check outcomes, and any remaining gaps before declaring the pilot complete.
+
+### Pilot prompt
+
 ```text
 Run one bounded end-to-end pilot of the Loop Engineering workflow. Treat it as local demo work, not production work. Check every selected integration with a real read-only operation before proposing implementation.
 
@@ -87,7 +102,8 @@ Inputs:
 - Propose the smallest local tracker with three sample tasks (one complete), a labeled new-task form, blank-title rejection, completion toggling, and a completion count. State that data resets on reload unless persistence is explicitly approved.
 - Define observable acceptance criteria: initial sample state; trimmed task creation and cleared input; empty/whitespace rejection; toggling in both directions with correct count; desktop and narrow layouts without horizontal overflow; successful production build; Playwright interactions, error inspection and screenshots; review; process cleanup.
 - List dependencies/installations, exact owned files, artifact location, task owner, isolation method, and verification commands. Use a dedicated branch/worktree for a repo change; an approved scratch directory is acceptable for a standalone demo.
-- Wait for my approval before implementation, worktree creation, or new installations. Report integration gaps so I can decide whether a partial pilot is useful.
+- Name the applicable PRD or requirements revision. Restate scope, constraints, and acceptance criteria, and wait for my confirmation before implementation, worktree creation, or new installations. Report integration gaps so I can decide whether a partial pilot is useful.
+- Use the routine limit of 30 minutes per task and one focused fix and recheck for the same failure, within that limit. Agree on a separate budget if the approved task is an experiment, unusually large, or has meaningful cost.
 
 4. Build and test after approval
 - Have the assigned developer build only the approved demo in its isolated location. Do not alter external records or unrelated files.
@@ -96,12 +112,14 @@ Inputs:
 - Through the configured Playwright MCP, open the production preview in a separate tab/context; inspect rendering and sample state; reject blank/whitespace titles; add a padded title and verify trimming/input clearing; toggle completion on and off and verify counts.
 - Check desktop and narrow viewports, console/page errors, and failed network requests. Capture screenshots and inspect them. Save evidence in the tool's allowed output directory; copy to the approved artifact location if needed. If the MCP cannot run, report BLOCKED; a standalone script does not establish its functional pass.
 - Have a separate read-only reviewer inspect source/diff and evidence against every acceptance criterion. Route fixes to the same developer and location; rerun only checks justified by the changes. Label self-review explicitly if that is all that was possible.
+- Record new feature ideas for later prioritization and continue the approved task. Pause affected work if new information blocks it or invalidates its scope. Report the stop reason and remaining work if the limit is reached or the blocker persists after the allowed retry.
 - In all outcomes, close only pilot tabs and stop processes you started; confirm the preview listener has stopped. Preserve evidence for review and state any cleanup still needed.
 
 5. Report evidence and limits
 - Report PASS / FAIL / BLOCKED / SKIPPED separately for every integration and every acceptance criterion, with the exact operation and supporting evidence.
 - PASS means the scoped operation succeeded. An empty authorized list can pass retrieval while finding no project/document. FAIL means an executed check contradicted expectations. BLOCKED means a prerequisite prevented it. SKIPPED means a conditional check was omitted with a reason.
 - Include source links, artifact paths, actual terminal commands/outcomes, dependency versions, review findings, role roster, limitations, and cleanup/rerun instructions. Distinguish historical evidence from this session's checks.
+- For ordinary features, record closure after the agreed checks and required review. For an experiment, add the baseline comparison, reasoned recommendation, and human decision or its pending status.
 - Show any proposed Notion state update and wait for approval before saving it; write-back is not part of this read-only integration check.
 - Never claim an agent ran, a connector worked, a memory update persisted, or a check passed without observed evidence. Do not infer runtime permission enforcement from role files.
 
@@ -118,6 +136,7 @@ CLAUDE.md                         Shared repo rules (Claude Code)
 README-CODEX.md                   Codex setup and usage
 README-CLAUDE.md                  Claude Code setup and usage
 README-PLUGINS.md                 Integration purposes, setup, checks, and troubleshooting
+PRD.md                            Loop Engineering requirements and pilot follow-ups
 .codex/config.toml                Codex worker limit
 .codex/agents/*.toml              Ten Codex role definitions
 .agents/skills/*/SKILL.md         Codex reusable workflows

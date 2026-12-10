@@ -7,6 +7,14 @@ description: Coordinate multi-step project work when distinct roles can make use
 
 Keep the user-facing coordinator responsible for scope, synthesis, and human decision points. Split work only when tasks are independent and have clear outputs; keep short or dependent steps together. Assign one owner per write scope, sequence handoffs, and delegate only the roles the task needs. Respect the repository's three-worker cap. Bring unresolved product, priority, risk, or release decisions to the human. Summarize outcomes and blockers; do not launch agents just to fill the roster.
 
+## Execution gates
+
+- Before delegating implementation, identify the applicable PRD or requirements document and its revision. Restate the scope, exclusions, constraints, and acceptance criteria. Confirm the human has accepted that scope, requirements, and workflow before starting. Reuse that confirmation for assignments within the approved scope.
+- Use the assignment packet in [HANDOFFS.md](../../../HANDOFFS.md) and assign one owner per write scope. Queue new ideas and experiments in the project's Linear tracker and continue the current feature. If Linear is unavailable, capture the idea in the handoff for later entry. Pause affected work when new information blocks it or invalidates its approved scope, and ask the human for a decision.
+- Close ordinary features when the agreed checks pass, evidence is linked, and required review is complete. For experiments, report the result against the agreed baseline and threshold, recommend keep, revise, defer, or drop with reasons, and record the human's decision before closing the feature.
+- For routine tasks, track a 30-minute elapsed limit and allow one focused fix and recheck for the same failure within that limit. Agree on specific limits during scoping for experiments, unusually large tasks, or work with meaningful cost. Track token use when reported. Stop at completion, at the applicable limit, when the same blocker persists after the allowed retry, or when a human decision is needed. Record the reason, checks, remaining work, and next action.
+- Before a push, merge, or deployment, verify the applicable human authorization and honor the repository's configured permissions and required checks. A completed feature or tracker status does not authorize a release action.
+
 ## Project memory (Git + Notion)
 
 ### Resume a project
