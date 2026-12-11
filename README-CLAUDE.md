@@ -1,6 +1,6 @@
 # Claude Code setup
 
-Read [plugin and integration setup](README-PLUGINS.md) for the selected tools and provider-specific Claude Code setup references. Then run the [integration test prompt](README.md#integration-test-prompt) and pass its report to the [end-to-end pilot prompt](README.md#pilot-prompt). Supply the target repo, canonical Notion page, search terms, and an optional Figma URL. Use Claude-specific setup commands; `codex mcp` configures Codex only. Missing tools/access must be reported, not assumed to work.
+Read [plugin and integration setup](README-PLUGINS.md) for the selected tools and provider-specific Claude Code setup references. Then run the [integration test prompt](TESTING.md#integration-test-prompt) and pass its report to the [end-to-end pilot prompt](TESTING.md#pilot-prompt). Supply the target repo, canonical Notion page, search terms, and an optional Figma URL. Use Claude-specific setup commands; `codex mcp` configures Codex only. Missing tools/access must be reported, not assumed to work.
 
 ## Clone and open
 

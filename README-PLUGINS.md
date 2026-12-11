@@ -1,6 +1,6 @@
 # Plugins and integrations
 
-Use this guide to reproduce the Loop Engineering integration setup, then run the [integration test prompt](README.md#integration-test-prompt) and pass its report to the [end-to-end pilot prompt](README.md#pilot-prompt). Installation is separate from a functional pass. A teammate must authorize their own accounts and have access to the target data.
+Use this guide to reproduce the Loop Engineering integration setup, then run the [integration test prompt](TESTING.md#integration-test-prompt) and pass its report to the [end-to-end pilot prompt](TESTING.md#pilot-prompt). Installation is separate from a functional pass. A teammate must authorize their own accounts and have access to the target data.
 
 This repository supplies workflow instructions, roles, and skills. It does not install integrations or carry account credentials. A plugin can bundle skills and connected apps; an MCP server exposes tools to a compatible client. Hermes is a separate agent application, not a required Codex plugin.
 
@@ -107,7 +107,7 @@ A live model check requires separate authorization specifying the provider/model
 
 ## Inputs for one complete pilot
 
-Fill these into the prompt in [README.md](README.md#end-to-end-pilot-check):
+Use these inputs in the [testing guide](TESTING.md):
 
 - Target repository URL and local repository root.
 - Canonical Notion project-state page URL. For this setup repository, use [Loop Engineering — Project State](https://app.notion.com/p/42eaba6f04be81759fe8f909442fba0e); other applications need their own page.
@@ -116,7 +116,7 @@ Fill these into the prompt in [README.md](README.md#end-to-end-pilot-check):
 - Figma file/frame URL if testing Figma; do not invent one or create an external file just to obtain a pass.
 - Whether Hermes is installation-only or explicitly approved for configuration/model execution.
 
-One prompt coordinates the checks; it cannot grant missing access or replace browser sign-in. Clearly flag required human actions. Continue independent read-only checks while a connection is unavailable. Pause before dependent implementation or installations.
+The test report carries integration results into the pilot. Complete any required sign-in separately. Clearly flag required human actions. Continue independent read-only checks while a connection is unavailable. Pause before dependent implementation or installations.
 
 ## Evidence and troubleshooting
 
