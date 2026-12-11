@@ -1,6 +1,6 @@
 # Codex setup
 
-For external tools, read [plugin and MCP setup](README-PLUGINS.md). Use the [single end-to-end pilot prompt](README.md#end-to-end-pilot-check) to check integrations and build one approved local demo. Plugin installation, account authorization, and functional verification are separate steps.
+For external tools, read [plugin and MCP setup](README-PLUGINS.md). Use the [integration test prompt](README.md#integration-test-prompt) and then the [end-to-end pilot prompt](README.md#pilot-prompt) to check integrations and build one approved local demo. Plugin installation, account authorization, and functional verification are separate steps.
 
 ## Clone and open
 
@@ -44,10 +44,10 @@ For this pilot, choose **Local** first so the prompt can inspect the setup and w
 
 Put or merge `AGENTS.md`, `.codex/`, and `.agents/` at the root of the application repo. If you attach `loop-engineering` as a secondary folder for reference, Codex does not automatically discover its agent/config files there. A regular ChatGPT Project chat is not the same as a Codex chat for local code work. For Cloud tasks, the shared files need to be committed to the target repository and available to that cloud environment; files only in your local home directory are not shared remotely.
 
-Once the correct repo is open in Codex, paste the [End-to-end pilot check](README.md#end-to-end-pilot-check) from the main README. Supply the canonical Notion page, project search terms, and Figma URL if available. The prompt checks GitHub, Notion, Drive, Context7, Screenrove, Linear, Sentry, Figma, Hermes, and Playwright as applicable. It reports unavailable tools/access separately and waits for approval before demo implementation or installations.
+Once the repo is open in Codex, run the [integration test prompt](README.md#integration-test-prompt) with the relevant project inputs. Pass its report to the [pilot prompt](README.md#pilot-prompt), which waits for approval before implementing the demo and verifies it through Playwright.
 
 
-For the full development loop on your own application, make the application repo the active Codex project. Add or merge `AGENTS.md`, `.codex/`, and `.agents/` into that repo's root; preserve any existing instructions or settings. If using Claude Code too, add the matching Claude files there. Then open the application repo (or run `codex` from its root), trust it if prompted, and paste the **End-to-end pilot check** from the Loop Engineering README. Pick a small task; the pilot waits for your approval before edits. A clone of the setup repo does not automatically configure a separate application repo.
+For the full development loop on your own application, make the application repo the active Codex project. Add or merge `AGENTS.md`, `.codex/`, and `.agents/` into that repo's root; preserve any existing instructions or settings. If using Claude Code too, add the matching Claude files there. Then open the application repo (or run `codex` from its root), trust it if prompted, and follow the [integration test and pilot sequence](README.md#integration-test-prompt). Pick a small task; the pilot waits for your approval before edits. A clone of the setup repo does not automatically configure a separate application repo.
 
 ## Ten roles
 

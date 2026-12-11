@@ -1,6 +1,6 @@
 # Plugins and integrations
 
-Use this guide to reproduce the Loop Engineering integration setup, then run the [single end-to-end pilot prompt](README.md#end-to-end-pilot-check). Installation is separate from a functional pass. A teammate must authorize their own accounts and have access to the target data.
+Use this guide to reproduce the Loop Engineering integration setup, then run the [integration test prompt](README.md#integration-test-prompt) and pass its report to the [end-to-end pilot prompt](README.md#pilot-prompt). Installation is separate from a functional pass. A teammate must authorize their own accounts and have access to the target data.
 
 This repository supplies workflow instructions, roles, and skills. It does not install integrations or carry account credentials. A plugin can bundle skills and connected apps; an MCP server exposes tools to a compatible client. Hermes is a separate agent application, not a required Codex plugin.
 
@@ -85,7 +85,7 @@ For GitHub, prefer the connected plugin when available. For a manual server, fol
 
 After setup, run `codex mcp list`, start a new Codex session, and request real tool reads. Listing a server or completing OAuth only establishes configuration/authentication, not a functional pass. CLI configuration does not automatically install a hosted ChatGPT plugin or configure a separate cloud executor. Keep credentials in supported private stores; do not copy personal configuration into this repository.
 
-For Claude Code, use each provider's client-specific instructions linked below. Do not paste `codex mcp` commands into Claude Code. The shared pilot prompt is the same; setup commands depend on the client.
+For Claude Code, use each provider's client-specific instructions linked below. Do not paste `codex mcp` commands into Claude Code. Both prompts are shared; setup commands depend on the client.
 
 ## Hermes: installation versus readiness
 
