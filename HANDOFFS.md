@@ -10,7 +10,7 @@ Include the information the receiving agent needs:
 
 - Objective, acceptance criteria, and link to the confirmed scope and PRD or requirements revision. Include relevant requirement and feature IDs when present.
 - Relevant context and evidence.
-- Constraints and dependencies, including the applicable time, retry, and token limits. Routine work defaults to 30 minutes and one focused fix and recheck for the same failure.
+- Constraints and dependencies, including the applicable time, retry, and token limits. Routine work defaults to 30 minutes and up to three fix-and-recheck tries for the same failure.
 - Owner, branch, dedicated worktree path, owned files, and expected output.
 - Next checkpoint.
 

@@ -35,7 +35,7 @@ There are ten role definitions per platform. The number of configured roles is d
 Role instructions describe responsibilities. Platform permissions govern actual actions.
 
 - **Codex:** custom agents inherit the parent session's sandbox and approval mode. Putting `sandbox_mode = "read-only"` in an agent TOML does not isolate that agent. Use a read-only parent session when all delegated work should be read-only; use a write-enabled parent session for coding, testing, or push work, and treat read-only role instructions as behavioral guidance rather than a security boundary.
-- **Claude Code:** subagent tool allowlists can omit Edit/Write for researcher, lead, and reviewer. Debugger/tester need shell commands to investigate or run checks; shell can also modify files, so follow session permissions and keep tasks bounded. Code-push role uses Git commands and should require human direction for remote/branch and push.
+- **Claude Code:** subagent tool allowlists can omit Edit/Write for researcher, lead, and reviewer. Debugger/tester need shell commands to investigate or run checks, and reviewer needs them to read diffs; shell can also modify files, so follow session permissions and keep tasks bounded. Code-push role uses Git commands and should require human direction for remote/branch and push.
 - Human owner decides priorities, requirements, tradeoffs, acceptable risk, and whether work is good enough. Pause when scope changes, evidence conflicts, or a material choice is unresolved. Feedback on one task is not automatically a permanent policy change.
 
 ## Repository map
@@ -54,7 +54,7 @@ PRD.md                            Loop Engineering requirements and pilot follow
 .claude/skills/*/SKILL.md         Claude Code reusable workflows
 ```
 
-Skills describe reusable workflows that roles can invoke; they are not one private skill file per agent. The same authored skills are mirrored in both platform folders. Keep paired files in sync.
+Skills describe reusable workflows that roles can invoke; they are not one private skill file per agent. The same authored skills are mirrored in both platform folders. Edit `.agents/skills/`, then run `python3 scripts/sync_skills.py` to update `.claude/skills/`. CI fails if they differ.
 
 ## Where to change files
 
@@ -65,7 +65,7 @@ Edit the source files in your local clone. The paths below are repo-relative; us
 | Shared project rules | `AGENTS.md` for Codex and `CLAUDE.md` for Claude Code. Keep shared workflow guidance aligned. |
 | A role’s responsibility or boundaries | `.codex/agents/<role>.toml` and `.claude/agents/<role>.md`. Update the matching role on both platforms. |
 | Role-to-skill mapping | `ROLE-SKILL-MAP.md` and the relevant role files. Keep the skill name and path valid on each platform. |
-| A reusable skill workflow | `.agents/skills/<skill>/SKILL.md` and its matching `.claude/skills/<skill>/SKILL.md`. Keep the authored content in sync. |
+| A reusable skill workflow | `.agents/skills/<skill>/SKILL.md`, then run `python3 scripts/sync_skills.py`. Do not edit `.claude/skills/` by hand. |
 | Workflow requirements | [PRD.md](PRD.md). |
 | Handoff format and rules | [HANDOFFS.md](HANDOFFS.md). |
 | Codex worker limit | `.codex/config.toml`. |
@@ -98,7 +98,7 @@ For a team workflow, keep shared setup inside the target project repository and 
 ### Make a change and share it
 
 1. Clone the repo and make one focused branch/worktree for the change.
-2. Edit the listed source file. For paired role or skill files, update both platform copies and the role-to-skill map if the mapping changed.
+2. Edit the listed source file. For skills, run `python3 scripts/sync_skills.py`; for roles, update both platform copies. Update the role-to-skill map if the mapping changed.
 3. Review `git diff` to confirm only the intended files changed. Keep secrets, tokens, and personal machine paths out.
 4. Start a fresh Codex or Claude Code session so it discovers the updated agent and skill files. Run the [integration test](TESTING.md#integration-test-prompt) and [end-to-end pilot](TESTING.md#pilot-prompt) for workflow changes.
 5. Commit and push through the team’s approved Git workflow. Teammates should update their clone from the shared branch and start a fresh session before using the changes.
@@ -117,7 +117,7 @@ First inspect README.md, README-CODEX.md, AGENTS.md, ROLE-SKILL-MAP.md, and the 
 Then make the smallest necessary edit in this repository:
 - Shared rules belong in AGENTS.md and CLAUDE.md.
 - Role behavior belongs in the matching .codex/agents/<role>.toml and .claude/agents/<role>.md files.
-- Shared skill workflows belong in both .agents/skills/<skill>/SKILL.md and .claude/skills/<skill>/SKILL.md.
+- Shared skill workflows belong in .agents/skills/<skill>/SKILL.md; then run python3 scripts/sync_skills.py to update .claude/skills/.
 - Update ROLE-SKILL-MAP.md and relevant setup docs if a role-to-skill mapping or setup path changes.
 - Use HANDOFFS.md for stable handoff rules and .codex/config.toml for the Codex worker limit.
 

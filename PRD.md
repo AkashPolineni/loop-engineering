@@ -48,7 +48,7 @@ Implementing this workflow in skill or role instructions, choosing any new stora
 | LOOP-09 | Evaluate results against agreed criteria | Link checks and observed outcomes to criteria. Close ordinary features once the agreed criteria pass and required review is complete. Evaluate experimental benefit against the agreed baseline and threshold. |
 | LOOP-10 | Close the decision loop | For experiments, present evidence and a reasoned recommendation to the human for a keep, revise, defer or drop decision. Record the decision and rationale. Route review corrections to the same implementation owner within the approved scope. |
 | LOOP-11 | Preserve project continuity | Use Git for code and check evidence, a dedicated Notion project page for concise verified state, and messages or the tracker for task packets. Link records rather than duplicate competing histories. Report stale or conflicting state. |
-| LOOP-12 | Apply effort limits and stop conditions | Use defaults for routine work. Agree on a specific budget for experiments, unusually large work or work with meaningful cost. Stop when the agreed criteria and required review are complete, the effort limit is reached, the same blocker persists after the allowed retry, or a human decision is needed. |
+| LOOP-12 | Apply effort limits and stop conditions | Use defaults for routine work. Agree on a specific budget for experiments, unusually large work or work with meaningful cost. Stop when the agreed criteria and required review are complete, the effort limit is reached, the same blocker persists after three tries, or a human decision is needed. |
 
 ## Proposed flow
 
@@ -136,9 +136,9 @@ Linear remains the task tracker. The mapping above describes the proposed setup.
 
 ## Accepted budget and stop rules
 
-Routine work uses a 30-minute elapsed-time limit per task and allows one focused fix and recheck for the same failure, within that time limit. Track token usage when the runtime reports it. Set a task-specific token cap when token spend matters. Apply the routine defaults without a separate budget question. For experiments, unusually large work or work with meaningful cost, agree on the relevant time, token and retry limits during scoping.
+Routine work uses a 30-minute elapsed-time limit per task and allows up to three fix-and-recheck tries for the same failure, within that time limit. Track token usage when the runtime reports it. Set a task-specific token cap when token spend matters. Apply the routine defaults without a separate budget question. For experiments, unusually large work or work with meaningful cost, agree on the relevant time, token and retry limits during scoping.
 
-Stop when the agreed checks and required review are complete, the effort limit is reached, the same blocker persists after the allowed retry, or a human decision is needed. Report what was verified, what remains and any decision needed. Scope expansion, changes to the agreed metric, and external release actions follow the existing approval rules. The pilot remains on hold until the human resumes it.
+Stop when the agreed checks and required review are complete, the effort limit is reached, the same blocker persists after three tries, or a human decision is needed. Report what was verified, what remains and any decision needed. Scope expansion, changes to the agreed metric, and external release actions follow the existing approval rules. The pilot remains on hold until the human resumes it.
 
 ## Open decisions
 
@@ -161,6 +161,7 @@ Stop when the agreed checks and required review are complete, the effort limit i
 | 2026-12-10 | Reserve separate adoption approval for experiments | Ordinary features close after agreed checks and required review. Experiments include a recommendation with reasons for the human decision. |
 | 2026-12-10 | Use default effort limits for routine work and explicit budgets for experiments, unusually large work or meaningful cost | Stop on completion, effort limit, a persistent blocker after the allowed retry, or a human decision. |
 | 2026-12-10 | Set routine task defaults | Allow 30 minutes per task and one focused fix and recheck for the same failure. |
+| 2026-12-25 | Raise the retry default from one to three | Allow up to three fix-and-recheck tries for the same failure, still within 30 minutes. Supersedes the retry count set on 2026-12-10. |
 
 ## Existing workflow references
 

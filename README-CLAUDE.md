@@ -23,15 +23,15 @@ Ask Claude Code to use a named subagent, for example: “Use `researcher` to ins
 - `developer`: implements one human-approved task.
 - `debugger`: reproduces and diagnoses; does not implement the fix.
 - `tester`: runs agreed checks and records outcomes.
-- `reviewer`: independent review; read/search tools only.
+- `reviewer`: independent review; Bash is for read-only inspection such as `git diff`.
 - `security_analyst`: assesses security risks; read-only tools.
 - `code_push_developer`: prepares branch/commit and uses Git only for the destination/action the human directed.
 
-Subagent tool allowlists restrict access to named Claude tools. Researcher, lead, and reviewer omit file-write tools. Debugger/tester have Bash to reproduce or run checks; shell commands can have side effects, so their permissions still matter. Code-push has Git command access. The main session's actual permission policy still applies.
+Subagent tool allowlists restrict access to named Claude tools. Researcher, lead, and reviewer omit file-write tools. Debugger/tester have Bash to reproduce or run checks, and reviewer has it to read diffs; shell commands can have side effects, so their permissions still matter. Code-push has Git command access. The main session's actual permission policy still applies.
 
 ## Skills
 
-Project skills load from `.claude/skills/<name>/SKILL.md`. Ask Claude Code to use a skill by name or allow it to select based on the description. Skills define reusable workflows. Each Claude subagent preloads its primary skill through `skills:` in frontmatter. Matching copies are in `.agents/skills/` for Codex; keep both folders in sync. See `ROLE-SKILL-MAP.md`.
+Project skills load from `.claude/skills/<name>/SKILL.md`. Ask Claude Code to use a skill by name or allow it to select based on the description. Skills define reusable workflows. Each Claude subagent preloads its primary skill through `skills:` in frontmatter. Matching copies are in `.agents/skills/` for Codex; edit the `.agents/skills/` copy, then run `python3 scripts/sync_skills.py`. See `ROLE-SKILL-MAP.md`.
 
 The shared concise-communication skill is available when a task needs to compress long logs or handoffs; it is not loaded into every role.
 
