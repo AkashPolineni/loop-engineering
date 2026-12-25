@@ -80,7 +80,7 @@ Inputs:
 - Define observable acceptance criteria: initial sample state; trimmed task creation and cleared input; empty/whitespace rejection; toggling in both directions with correct count; desktop and narrow layouts without horizontal overflow; successful production build; Playwright interactions, error inspection and screenshots; review; process cleanup.
 - List dependencies/installations, exact owned files, artifact location, task owner, isolation method, and verification commands. Use a dedicated branch/worktree for a repo change; an approved scratch directory is acceptable for a standalone demo.
 - Name the applicable PRD or requirements revision. Restate scope, constraints, and acceptance criteria, and wait for my confirmation before implementation, worktree creation, or new installations. Report integration gaps so I can decide whether a partial pilot is useful.
-- Use the routine limit of 30 minutes per task and one focused fix and recheck for the same failure, within that limit. Agree on a separate budget if the approved task is an experiment, unusually large, or has meaningful cost.
+- Use the routine limit of 30 minutes per task and up to three fix-and-recheck tries for the same failure, within that limit. Agree on a separate budget if the approved task is an experiment, unusually large, or has meaningful cost.
 
 3. Build and test after approval
 - Have the assigned developer build only the approved demo in its isolated location. Do not alter external records or unrelated files.
@@ -89,7 +89,7 @@ Inputs:
 - Through the configured Playwright MCP, open the production preview in a separate tab/context; inspect rendering and sample state; reject blank/whitespace titles; add a padded title and verify trimming/input clearing; toggle completion on and off and verify counts.
 - Check desktop and narrow viewports, console/page errors, and failed network requests. Capture screenshots and inspect them. Save evidence in the tool's allowed output directory; copy to the approved artifact location if needed. If the MCP cannot run, report BLOCKED; a standalone script does not establish its functional pass.
 - Have a separate read-only reviewer inspect source/diff and evidence against every acceptance criterion. Route fixes to the same developer and location; rerun only checks justified by the changes. Label self-review explicitly if that is all that was possible.
-- Record new feature ideas for later prioritization and continue the approved task. Pause affected work if new information blocks it or invalidates its scope. Report the stop reason and remaining work if the limit is reached or the blocker persists after the allowed retry.
+- Record new feature ideas for later prioritization and continue the approved task. Pause affected work if new information blocks it or invalidates its scope. Report the stop reason and remaining work if the limit is reached or the blocker persists after three tries.
 - In all outcomes, close only pilot tabs and stop processes you started; confirm the preview listener has stopped. Preserve evidence for review and state any cleanup still needed.
 
 4. Report evidence and limits
