@@ -7,7 +7,11 @@ python3 -m unittest discover -s tests
 python3 scripts/sync_skills.py --check
 ```
 
-These feed the loop gate simulated hook input in temporary Git repos. They do not start Claude Code, so use the trial below as well.
+These use simulated hook input and stand-in agents in temporary Git repos. They do not start a real agent, so use the trials below as well.
+
+## Try the build runner
+
+In an empty folder, run `python3 ../loop-engineering/scripts/build.py "a browser game where you dodge falling blocks"`. Check that the plan quotes your words, you were asked to approve it, and each feature waited for you. Then type a complaint after the first feature and check that it gets fixed.
 
 ## Try the loop
 
