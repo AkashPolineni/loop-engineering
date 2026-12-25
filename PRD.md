@@ -162,6 +162,7 @@ Stop when the agreed checks and required review are complete, the effort limit i
 | 2026-12-10 | Use default effort limits for routine work and explicit budgets for experiments, unusually large work or meaningful cost | Stop on completion, effort limit, a persistent blocker after the allowed retry, or a human decision. |
 | 2026-12-10 | Set routine task defaults | Allow 30 minutes per task and one focused fix and recheck for the same failure. |
 | 2026-12-25 | Raise the retry default from one to three | Allow up to three fix-and-recheck tries for the same failure, still within 30 minutes. Supersedes the retry count set on 2026-12-10. |
+| 2026-12-25 | Enforce limits in Claude Code with a Stop hook | Three fixes per failure, eight per feature, 30 minutes. A task ends as done only after checks pass and the reviewer returns ready. Codex is not covered yet. |
 
 ## Existing workflow references
 

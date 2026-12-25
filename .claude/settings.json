@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(python3 scripts/loop.py start *)",
+      "Bash(python3 scripts/loop.py cancel*)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/loop.py\" hook-stop",
+            "timeout": 660,
+            "statusMessage": "Loop gate: running checks"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "^reviewer$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/scripts/loop.py\" hook-reviewer",
+            "timeout": 60
+          }
+        ]
+      }
+    ]
+  }
+}
