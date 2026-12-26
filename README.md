@@ -51,8 +51,24 @@ A program runs the loop, so the agent can't skip a step:
 3. **For each feature:** one agent writes tests, which must fail first. They are then locked. Another agent builds, the program runs the checks, and a third agent reviews against your words.
 4. **You try each feature.** Say what's wrong and it becomes the next thing to fix.
 5. **Final check** of the whole product against your words.
+6. **Walkthrough.** You get `docs/WALKTHROUGH.md` with an architecture diagram, the build stages from Git, known limits and practice questions.
+7. **Pull request.** It asks before pushing anything. You read the pull request and merge it yourself.
 
-It stops after three fixes for the same error or eight for a feature, and asks you what to do. If you hit a usage limit or close the terminal, continue with `--resume`. Work stays on its own Git branch and nothing is pushed.
+### Plugins must work before the build starts
+
+Name the ones you want with `--use`, or let the plan suggest them:
+
+```sh
+python3 ../loop-engineering/scripts/build.py --brief brief.md --use notion --use linear
+```
+
+If a plugin is missing, the build stops and shows the commands to connect it; type `yes` to run them. The runner then makes one real read to prove it works. You can type `skip`, and the skip is recorded.
+
+- **Notion** gets a page with the architecture diagram, build stages and limits.
+- **Linear** gets one ticket per feature: in progress, in review, then done only after you approve. This adds about three short agent sessions per feature.
+- **Others**, such as Context7 or Playwright, are available to the agents that build, test and review.
+
+It stops after three fixes for the same error or eight for a feature, and asks you what to do. If you hit a usage limit or close the terminal, continue with `--resume`. Work stays on its own Git branch until you say yes to pushing it.
 
 Already have a project and want to work in chat instead? Use the [Claude Code loop gate](README-CLAUDE.md#loop-gate).
 
@@ -74,7 +90,7 @@ For example, an AI X-ray detection tool would use the core three plus researcher
 
 ## Status
 
-The build runner works with Codex and Claude Code. It has automated tests with stand-in agents, but it has not yet built a real product. Agents can still write weak tests or miss a problem in review, so try each feature yourself. In a normal chat, only Claude Code has a gate; Codex chats rely on written instructions. There are no benchmark results yet, so there is no measured claim that it beats a single agent. See [how to try it](TESTING.md).
+The build runner works with Codex and Claude Code. It has automated tests with stand-in agents, but it has not yet built a real product. Agents can still write weak tests or miss a problem in review, so try each feature yourself. It opens a pull request but does not deploy the product. In a normal chat, only Claude Code has a gate; Codex chats rely on written instructions. There are no benchmark results yet, so there is no measured claim that it beats a single agent. See [how to try it](TESTING.md).
 
 ## More
 

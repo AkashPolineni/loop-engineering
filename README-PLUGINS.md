@@ -19,6 +19,10 @@ Ticket flow in Linear:
 
 New bugs and ideas get their own tickets, so they don't creep into the current task. Git stays the source of truth for code and check results. The `orchestration` skill holds the full rules.
 
+## Connect before you use
+
+A plugin counts as ready only when it is connected **and** one real read works. The [build runner](README.md#plugins-must-work-before-the-build-starts) enforces this. In a normal chat, the `orchestration` skill tells the agent to do the same.
+
 ## Setup
 
 In Claude Code, follow the provider's own guide. In the ChatGPT desktop app, install the plugin from its plugin directory if one is offered. In the Codex CLI, run `codex mcp list` first, then add only what's missing:

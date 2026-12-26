@@ -24,10 +24,13 @@ Propose the roles with the scope. Start with `developer` and `reviewer`, plus `d
 
 Git is authoritative for code, branches, commits, and check results. Notion and Linear are optional. At kickoff, if they are connected and the human has not already chosen, ask once whether to use them. If they are not connected or not wanted, use the task messages and carry on. Never claim a page or ticket was read or updated when it was not.
 
+If an accepted plan needs a plugin, connect it and make one real read before building. If that fails, stop and show the human how to connect it. Continue without it only if they say so.
+
 ### Notion: what the project is
 
 - Keep one page per project: what it is, who it is for, who is involved, the goal, accepted decisions, and links to the repo and Linear project.
 - Create it only after the human agrees. Update it when the project itself changes, not after every task.
+- When the product is finished, add its architecture diagram, main parts, build stages from Git, and known limits.
 - Do not put task status, bug lists, or logs there.
 
 ### Linear: what is being worked on

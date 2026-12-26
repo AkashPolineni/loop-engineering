@@ -11,6 +11,9 @@ for each step, runs the checks itself, and moves on only when they pass:
   plan -> audit against your words -> you approve -> for each feature:
   write tests -> tests must fail -> build -> checks -> review -> you try it
   -> final check of the whole product against your words
+  -> walkthrough with an architecture diagram -> pull request, which you merge
+
+Plugins in the plan must be connected and working before anything is built.
 
 You can stop at any time and use --resume.
 """
@@ -23,6 +26,7 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import plugins
 from loop import FIXES_PER_FAILURE, FIXES_PER_FEATURE, file_hash, git, repo_files, run_check, same_error_key
 
 LOOP_HOME = Path(__file__).resolve().parent.parent
@@ -56,26 +60,42 @@ def is_yes(text):
 
 # ---------- talking to agents ----------
 
-def agent_command(agent, write, out):
+def agent_command(agent, write, out, servers=()):
+    extra = plugins.access_flags(agent, servers)
     if agent == "codex":
-        return ["codex", "exec", "--sandbox", "workspace-write" if write else "read-only", "-o", str(out), "-"]
+        return ["codex", "exec", "--sandbox", "workspace-write" if write else "read-only", "-o", str(out), *extra, "-"]
     # Claude gets no shell: this program runs setup and checks.
     if write:
-        return ["claude", "-p", "--tools", "Read,Glob,Grep,Edit,Write", "--permission-mode", "acceptEdits"]
-    return ["claude", "-p", "--tools", "Read,Glob,Grep"]
+        return ["claude", "-p", "--tools", "Read,Glob,Grep,Edit,Write", "--permission-mode", "acceptEdits", *extra]
+    return ["claude", "-p", "--tools", "Read,Glob,Grep", *extra]
 
 
-def call_agent(run, role, prompt, write=False):
+def allowed_plugins(run, role):
+    """Record keepers get Notion and Linear; builders get everything else."""
+    ready = run.state["plugins"]
+    if role == "record keeper":
+        return {n: p for n, p in ready.items() if n in plugins.RECORDS}
+    if role in ("tester", "developer", "debugger", "reviewer"):
+        return {n: p for n, p in ready.items() if n not in plugins.RECORDS}
+    return {}
+
+
+def call_agent(run, role, prompt, write=False, servers=None):
     """Run one fresh agent session and return its final message."""
+    if servers is None:
+        mine = allowed_plugins(run, role)
+        servers = [p["server"] for p in mine.values()]
+        if mine:
+            prompt += "\n\nConnected plugins you may use for this step:\n" + "\n".join(f"- {n}: {p['use']}" for n, p in mine.items())
     logs = run.folder / "agents"
     logs.mkdir(parents=True, exist_ok=True)
-    stem = f"{len(list(logs.glob('*.prompt.txt'))) + 1:03d}-{role}"
+    stem = f"{len(list(logs.glob('*.prompt.txt'))) + 1:03d}-{role.replace(' ', '-')}"
     out = logs / f"{stem}.final.txt"
     (logs / f"{stem}.prompt.txt").write_text(prompt)
     say(f"  [{time.strftime('%H:%M')}] {role} working...")
     try:
         with open(logs / f"{stem}.log.txt", "w") as err:
-            done = subprocess.run(agent_command(run.state["agent"], write, out), input=prompt, text=True,
+            done = subprocess.run(agent_command(run.state["agent"], write, out, servers), input=prompt, text=True,
                                   cwd=run.work, stdout=subprocess.PIPE, stderr=err, timeout=AGENT_SECONDS)
     except FileNotFoundError:
         raise Stop(f"`{run.state['agent']}` is not installed or not on your PATH.")
@@ -101,9 +121,9 @@ def find_json(text, key):
     return None
 
 
-def ask_json(run, role, prompt, key):
+def ask_json(run, role, prompt, key, **options):
     for extra in ("", f"\n\nYour last reply had no valid JSON object with `{key}`. Reply with that JSON only."):
-        value = find_json(call_agent(run, role, prompt + extra), key)
+        value = find_json(call_agent(run, role, prompt + extra, **options), key)
         if value:
             return value
     raise Stop(f"The {role} did not return a usable answer twice.")
@@ -124,6 +144,8 @@ class Run:
         self.folder = (self.work / git_dir).resolve() / "loop-build"
         self.path = self.folder / "state.json"
         self.state = state or json.loads(self.path.read_text())
+        for key, value in dict(plugins={}, tickets={}, use=[], finish=[], home=None).items():
+            self.state.setdefault(key, value)  # builds started by an older version
 
     def save(self):
         self.folder.mkdir(parents=True, exist_ok=True)
@@ -152,6 +174,7 @@ PLAN_FORMAT = """Reply with one JSON object:
 {"summary": "...",
  "assumptions": ["..."],
  "conflicts": [{"limit": "...", "requirement": "R1", "options": ["..."]}],
+ "plugins": [{"name": "context7", "use": "what this build needs it for"}],
  "setup": ["command that installs dependencies"],
  "requirements": [{"id": "R1", "text": "...", "quote": "exact words copied from the human", "proof": "check or human", "how": "how it will be proven"}],
  "features": [{"id": "F1", "title": "...", "requirements": ["R1"], "checks": ["command that exits 0 only when this feature works"]}]}"""
@@ -180,6 +203,9 @@ def plan_errors(plan, words):
         elif r["proof"] == "check" and r.get("id") not in checked:
             errors.append(f"{r.get('id')}: no feature has a check for it.")
     errors += [f"Unknown requirement {x}." for x in sorted(covered - set(ids), key=str)]
+    for p in plan.get("plugins") or []:
+        if not isinstance(p, dict) or not str(p.get("name", "")).strip() or not p.get("use"):
+            errors.append("Each plugin needs a name and a use.")
     for f in feats:
         if not isinstance(f.get("checks"), list) or not all(isinstance(c, str) and c.strip() for c in f["checks"]):
             errors.append(f"{f.get('id')}: `checks` must be a list of commands.")
@@ -201,6 +227,8 @@ def show_plan(plan, gaps):
         say(f"  {f['id']}  {f['title']}  ({', '.join(f['requirements'])})")
         for c in f["checks"]:
             say(f"      runs: {c}")
+    for p in plan.get("plugins") or []:
+        say(f"  plugin: {p['name']}, for {p['use']}")
     for c in plan.get("setup") or []:
         say(f"  setup runs: {c}")
     for a in plan.get("assumptions") or []:
@@ -218,6 +246,7 @@ def make_plan(run):
                 "- Prove behaviour, not file contents. If the product must use an AI model, one check must fail when a real run makes no model calls. If results can be right or wrong, one check must compare them with known answers.\n"
                 "- If a limit makes a requirement hard or impossible, do not quietly weaken the requirement. Put it in `conflicts` with options.\n"
                 "- Put a small playable or usable version first, then add features. Use `human` proof for look, feel and fun.\n"
+                f"- List a plugin only if this build truly needs it. Known: {', '.join(plugins.KNOWN)}. The human asked for: {', '.join(run.state['use']) or 'none'}. They must be connected before building starts.\n"
                 "- Checks and setup must finish by themselves, need no input, and never start a long-running server.\n"
                 f"{PLAN_FORMAT}{problem}{skill('planning-scope')}"), "requirements")
             errors = plan_errors(plan, run.state["words"] + "\n" + "\n".join(run.state["notes"]))
@@ -238,12 +267,70 @@ def make_plan(run):
         show_plan(plan, gaps)
         answer = ask("\nType yes to approve this plan and its commands, or say what to change.")
         if is_yes(answer):
-            run.state.update(plan=plan, phase="build")
+            run.state.update(plan=plan, phase="connect")
             return run.save()
         if answer:
             run.state["notes"].append(answer)
             run.save()
         problem = "\n\nYour previous plan:\n" + json.dumps(plan) + "\nThe human wants changes. Their latest words are above."
+
+
+def connect_plugins(run):
+    """Nothing is built until every planned plugin works, or the human drops it."""
+    wanted = {p["name"].strip().lower(): p["use"] for p in run.state["plan"].get("plugins") or []}
+    for name in run.state["use"]:
+        wanted.setdefault(name, plugins.KNOWN.get(name, ("what you asked for",))[0])
+    if wanted:
+        say("\n=== Connect plugins ===")
+    for name, use in wanted.items():
+        while name not in run.state["plugins"]:
+            server = plugins.connected(run.state["agent"], name, run.work)
+            if server:
+                test = ask_json(run, "plugin checker", (
+                    f"Make one harmless read with the `{server}` plugin's own tools, such as listing or searching. Change nothing. "
+                    'Reply with JSON: {"works": true or false, "evidence": "what the tool returned, or the error"}'), "works", servers=[server])
+                if test["works"] is True:
+                    run.state["plugins"][name] = dict(server=server, use=use)
+                    run.save()
+                    say(f"  {name}: connected. {test.get('evidence', '')}")
+                    break
+                say(f"  {name}: set up, but the test read failed. {test.get('evidence', '')}")
+            commands = plugins.connect_commands(run.state["agent"], name)
+            say(f"\n  {name} is not ready. The plan needs it for: {use}")
+            for command in commands:
+                say("    " + " ".join(command))
+            how = "yes to run these now" if commands else "yes once you have connected it yourself"
+            answer = ask(f"Type {how}, skip to build without {name}, or press Enter to stop.")
+            if answer.lower() == "skip":
+                run.state["notes"].append(f"Build without the {name} plugin.")
+                run.save()
+                break
+            if not is_yes(answer):
+                raise Stop(f"{name} is not connected.")
+            for command in commands:
+                subprocess.run(command, cwd=run.work)
+    run.state["phase"] = "build"
+    run.save()
+
+
+def ticket(run, feature, status, evidence=""):
+    """Linear mirrors the build. A failed update is reported but never stops the build."""
+    if "linear" not in run.state["plugins"] or feature["id"] == "FINAL":
+        return
+    known = run.state["tickets"].get(feature["id"])
+    try:
+        result = ask_json(run, "record keeper", (
+            f"Update Linear for the feature \"{feature['id']} {feature['title']}\" of \"{run.state['plan'].get('summary', '')}\".\n"
+            + (f"Its ticket is {known}." if known else "Search for an existing ticket first. If there is none, open one with these acceptance checks: " + "; ".join(feature["checks"]))
+            + f"\nMove it to the workspace's state that means: {status}. {evidence}\nTouch no other ticket. "
+            'Reply with JSON: {"ticket": "ID or URL, or empty if it failed", "error": ""}'), "ticket")
+    except Stop as problem:
+        return say(f"  Linear was not updated: {problem}")
+    if not result["ticket"]:
+        return say(f"  Linear was not updated: {result.get('error', 'no reason given')}")
+    run.state["tickets"][feature["id"]] = result["ticket"]
+    run.save()
+    say(f"  Linear: {result['ticket']} is {status}")
 
 
 def run_commands(run, commands):
@@ -378,11 +465,17 @@ def build_feature(run, feature, earlier_checks):
             if failure:
                 record_failure(run, cur, *failure)
                 continue
-        run.commit(f"{feature['id']}: {feature['title']}")
+        commit = run.commit(f"{feature['id']}: {feature['title']}")
+        if cur.get("ticket") != "review":
+            ticket(run, feature, "in review", f"Add a comment: checks and agent review pass at commit {commit[:10]}, waiting for the human.")
+            cur["ticket"] = "review"
+            run.save()
         answer = ask(f"\n{feature['id']} {feature['title']}: checks and review pass. Try it yourself now.\nType yes if it is right, or say what is wrong.")
         if is_yes(answer):
-            return
+            return ticket(run, feature, "done", "The human tried it and approved it.")
         if answer:
+            ticket(run, feature, "in progress", "Add the human's comment: " + answer)
+            cur["ticket"] = "progress"
             # Your doubt is a blocker, with fresh tries to fix it.
             run.state["notes"].append(answer)
             cur.update(stage="retest", problem="The human tried it and said: " + answer, seen={}, failures=0, diagnose=False)
@@ -396,6 +489,10 @@ def new_current(run, stage="tests"):
 def drive(run):
     if run.state["phase"] == "plan":
         make_plan(run)
+    if run.state["phase"] == "connect":
+        connect_plugins(run)
+    if run.state["phase"] == "finish":
+        return finish(run)
     plan = run.state["plan"]
     checks = []
     for feature in plan["features"]:
@@ -404,6 +501,7 @@ def drive(run):
             if not run.state["current"]:
                 run.state["current"] = new_current(run)
                 run.save()
+                ticket(run, feature, "in progress")
             build_feature(run, feature, checks)
             run.state["done"].append(feature["id"])
             run.state["current"] = None
@@ -427,9 +525,109 @@ def drive(run):
                     build_feature(run, everything, [])
             run.state["confirmed"].append(r["id"])
             run.save()
-    run.state.update(phase="done", current=None)
+    run.state.update(phase="finish", current=None)
     run.save()
-    say(f"\nDONE. Every requirement was checked. Your work is on branch {run.state['branch']}.\nNothing was pushed. Prompts and replies: {run.folder}/agents")
+    finish(run)
+
+
+WALKTHROUGH = "docs/WALKTHROUGH.md"
+
+
+def stages(run):
+    """The real build history, from Git rather than from an agent's memory."""
+    log = git(run.work, "log", "--reverse", "--format=%h %s", f"{run.state['base']}..HEAD").decode().strip()
+    return log or "(no commits)"
+
+
+def walkthrough_errors(run):
+    path = run.work / WALKTHROUGH
+    if not path.is_file():
+        return [f"{WALKTHROUGH} was not written."]
+    text = path.read_text()
+    errors = [] if "```mermaid" in text else ["There is no Mermaid architecture diagram."]
+    for name in sorted(set(re.findall(r"`([\w.-]+(?:/[\w.-]+)+\.\w+)(?::\d+)?`", text))):
+        if not (run.work / name).exists():
+            errors.append(f"It mentions `{name}`, which does not exist.")
+    return errors
+
+
+def write_walkthrough(run):
+    run.commit("Save work before the walkthrough")
+    problem = ""
+    for _ in range(2):
+        call_agent(run, "explainer", (
+            f"{run.source()}\n\nThe product is built. Write {WALKTHROUGH} so the human can explain it to someone else without help. Read the real files first. Plain language.\n"
+            "1. What it does and who it is for.\n2. Architecture: one ```mermaid flowchart of the real parts and how data moves between them, then one line per part with its file path in backticks from the project root.\n"
+            "3. One normal case and one failure case, traced through the actual functions.\n4. Build stages: a table made only from the Git history below.\n"
+            "5. Main decisions and what was given up.\n6. Known limits. Do not hide any.\n7. Ten questions an interviewer might ask, without answers, so the human can practise.\n"
+            f"Change no other file.\n\nGit history:\n{stages(run)}{problem}"), write=True)
+        path = run.work / WALKTHROUGH
+        text = path.read_text() if path.is_file() else None
+        git(run.work, "reset", "-q", "--hard")  # keep only the walkthrough; all else is committed
+        git(run.work, "clean", "-fdq")
+        if text is not None:
+            path.parent.mkdir(exist_ok=True)
+            path.write_text(text)
+        errors = walkthrough_errors(run)
+        if not errors:
+            break
+        problem = "\n\nFix these problems in your last version:\n- " + "\n- ".join(errors)
+    else:
+        if not (run.work / WALKTHROUGH).is_file():
+            raise Stop("The walkthrough was not written.")
+        say("  The walkthrough still has problems, so read it with care:\n  - " + "\n  - ".join(errors))
+    run.commit("Add walkthrough")
+
+
+def publish_notion(run):
+    if "notion" not in run.state["plugins"]:
+        return
+    result = ask_json(run, "record keeper", (
+        f"Put this project in Notion. Product: {run.state['plan'].get('summary', '')}\n"
+        f"Search for its existing project page. If there is one, update only its Architecture and Build stages sections. If not, create one private page.\n"
+        f"Read {WALKTHROUGH} and include: what the product is and who it is for, the architecture diagram as a Mermaid code block, the parts, the build stages table, and known limits. "
+        "Do not add task lists, secrets or anything that is not in that file.\n"
+        'Reply with JSON: {"page": "URL, or empty if it failed", "error": ""}'), "page")
+    if not result["page"]:
+        raise Stop(f"Notion was not updated: {result.get('error', 'no reason given')}")
+    say(f"  Notion page: {result['page']}")
+
+
+def open_pull_request(run):
+    """Push only after a yes. Merging is always left to the human."""
+    branch, home = run.state["branch"], run.state["home"]
+    def sh(*command):
+        done = subprocess.run(command, cwd=run.work, capture_output=True, text=True)
+        if done.returncode:
+            raise Stop(f"`{' '.join(command[:3])}` failed:\n{(done.stderr or done.stdout).strip()[-600:]}")
+        return done.stdout.strip()
+    if not home:
+        return say(f"  Your work is on the local branch {branch}.")
+    if not git(run.work, "remote").split():
+        name = re.sub(r"[^A-Za-z0-9._-]+", "-", run.work.name)
+        if not is_yes(ask(f"This project is not on GitHub. Type yes to create a private repo called {name} and open a pull request, or press Enter to keep it on your computer.")):
+            return say(f"  Kept locally. To accept the work yourself: git switch {home} && git merge {branch}")
+        sh("gh", "repo", "create", name, "--private", "--source", ".", "--remote", "origin")
+    elif not is_yes(ask(f"Type yes to push {branch} to {sh('git', 'remote', 'get-url', 'origin')} and open a pull request, or press Enter to keep it on your computer.")):
+        return say("  Kept locally. Nothing was pushed.")
+    if not sh("git", "ls-remote", "--heads", "origin", home):
+        sh("git", "push", "origin", home)
+    sh("git", "push", "-u", "origin", branch)
+    body = f"Built with Loop Engineering. See {WALKTHROUGH} for the architecture and limits.\n\nBuild stages:\n```\n{stages(run)}\n```"
+    url = sh("gh", "pr", "create", "--base", home, "--head", branch, "--title", run.state["plan"].get("summary", "Loop build")[:70], "--body", body)
+    say(f"  Pull request: {url}\n  It is not merged. Read it, then merge it yourself.")
+
+
+def finish(run):
+    say("\n=== Finish ===")
+    for name, step in (("walkthrough", write_walkthrough), ("notion", publish_notion), ("pull request", open_pull_request)):
+        if name not in run.state["finish"]:
+            step(run)
+            run.state["finish"].append(name)
+            run.save()
+    run.state["phase"] = "done"
+    run.save()
+    say(f"\nDONE. Read {WALKTHROUGH}, then explain the product out loud without it.\nPrompts and replies: {run.folder}/agents")
 
 
 def begin(args):
@@ -438,7 +636,7 @@ def begin(args):
     if inside.returncode:
         if any(p.name != ".DS_Store" and p.resolve() != Path(args.brief or "").resolve() for p in work.iterdir()):
             raise Stop("This folder has files but no Git history. Run `git init`, commit them, then try again.")
-        subprocess.run(["git", "init", "-q"], check=True)
+        subprocess.run(["git", "init", "-q", "-b", "main"], check=True)
     else:
         work = Path(inside.stdout.strip())
     if work == LOOP_HOME:
@@ -452,12 +650,14 @@ def begin(args):
         (work / ".gitignore").write_text(IGNORE)
     branch = "loop/build-" + time.strftime("%Y%m%d-%H%M%S")
     state = dict(phase="plan", agent=args.agent, words=words, limits=args.limit, notes=[], plan=None, done=[], locked={},
-                 confirmed=[], current=None, branch=branch, base=None)
+                 confirmed=[], current=None, branch=branch, base=None,
+                 use=[n.strip().lower() for n in args.use])
     run = Run(work, state)
     if run.path.exists() and json.loads(run.path.read_text())["phase"] != "done" and not args.new:
         raise Stop("An unfinished build exists here. Use --resume, or --new to start over.")
-    subprocess.run(["git", "-C", str(work), "switch", "-qc", branch], check=True)
     state["base"] = run.commit("Start loop build")
+    state["home"] = git(work, "branch", "--show-current").decode().strip() or None
+    subprocess.run(["git", "-C", str(work), "switch", "-qc", branch], check=True)
     run.save()
     return run
 
@@ -467,6 +667,7 @@ def main():
     p.add_argument("idea", nargs="?", default="")
     p.add_argument("--brief", help="file with the full brief, such as a hackathon problem statement")
     p.add_argument("--limit", action="append", default=[], help="something you will not allow, such as a budget; repeatable")
+    p.add_argument("--use", action="append", default=[], help="plugin this build must use, such as notion or linear; repeatable")
     p.add_argument("--agent", choices=["codex", "claude"], default="codex")
     p.add_argument("--resume", action="store_true")
     p.add_argument("--new", action="store_true", help="start over instead of resuming")
