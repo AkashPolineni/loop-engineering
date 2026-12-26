@@ -21,7 +21,7 @@ New bugs and ideas get their own tickets, so they don't creep into the current t
 
 ## Connect before you use
 
-A plugin counts as ready only when it is connected **and** one real read works. The [build runner](README.md#plugins-must-work-before-the-build-starts) enforces this. In a normal chat, the `orchestration` skill tells the agent to do the same.
+A plugin counts as ready only when it is connected **and** one real read works. The [build runner](README.md#4-what-you-do-while-it-runs) enforces this. In a normal chat, the `orchestration` skill tells the agent to do the same.
 
 ## Setup
 

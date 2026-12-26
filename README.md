@@ -28,51 +28,94 @@ flowchart LR
 
 It also includes ten specialist roles, reusable skills, and optional [Notion, Linear and other integrations](README-PLUGINS.md).
 
-## Quick start
+## How to use it
 
-You need Git, Python 3, and [Codex](README-CODEX.md) or [Claude Code](README-CLAUDE.md) signed in, on macOS or Linux.
+### 1. Set up once
+
+You need macOS or Linux with:
+
+- Git and Python 3
+- [Codex](README-CODEX.md) or [Claude Code](README-CLAUDE.md), installed and signed in
+- [GitHub CLI](https://cli.github.com/) (`gh auth login`), only if you want the loop to open pull requests
 
 ```sh
+cd ~
 git clone https://github.com/AkashPolineni/loop-engineering.git
-mkdir my-game && cd my-game
-python3 ../loop-engineering/scripts/build.py "a two-player tank game for the browser" --agent codex
 ```
 
-Run it in your own terminal, not inside an agent chat. For a hackathon or client brief, pass the original text and anything you won't allow:
+### 2. Try something tiny first
+
+Keep each product in its own folder, outside `loop-engineering`:
 
 ```sh
-python3 ../loop-engineering/scripts/build.py --brief brief.md --limit "no paid API" --agent claude
+mkdir ~/falling-blocks && cd ~/falling-blocks
+python3 ~/loop-engineering/scripts/build.py "a browser game where you dodge falling blocks with the arrow keys. It is done when I can play a round, lose, see my score and restart." --agent codex
 ```
 
-A program runs the loop, so the agent can't skip a step:
+Run it in **your own terminal**, not inside a Codex or Claude chat. The loop needs your answers, and an agent can't give them for you.
 
-1. **Plan.** Every requirement must quote your words and say how it will be proven. A second agent looks for anything missing.
-2. **You approve** the plan and the commands it will run. If a limit breaks a requirement, you see the conflict here.
-3. **For each feature:** one agent writes tests, which must fail first. They are then locked. Another agent builds, the program runs the checks, and a third agent reviews against your words.
-4. **You try each feature.** Say what's wrong and it becomes the next thing to fix.
-5. **Final check** of the whole product against your words.
-6. **Walkthrough.** You get `docs/WALKTHROUGH.md` with an architecture diagram, the build stages from Git, known limits and practice questions.
-7. **Pull request.** It asks before pushing anything. You read the pull request and merge it yourself.
+If you cloned `loop-engineering` somewhere else, change the path. To use a project you already have, run the command inside it after committing your changes.
 
-### Plugins must work before the build starts
+### 3. Choose your options
 
-Name the ones you want with `--use`, or let the plan suggest them:
+| You want | Add |
+| --- | --- |
+| To use a full brief instead of one sentence | `--brief brief.md` |
+| To rule something out | `--limit "no paid API"` |
+| Claude Code instead of Codex | `--agent claude` |
+| A Notion page or Linear tickets | `--use notion` or `--use linear` |
+| To continue a build that stopped | `--resume` |
+| To drop an unfinished build and start again | `--new` with your idea or brief |
+
+`--limit` and `--use` can be repeated. For example:
 
 ```sh
-python3 ../loop-engineering/scripts/build.py --brief brief.md --use notion --use linear
+python3 ~/loop-engineering/scripts/build.py --brief brief.md --limit "no paid API" --use notion
 ```
 
-If a plugin is missing, the build stops and shows the commands to connect it; type `yes` to run them. The runner then makes one real read to prove it works. You can type `skip`, and the skip is recorded.
+End your idea or brief with **"It is done when ..."** so there is a clear finish line.
 
-- **Notion** gets a page with the architecture diagram, build stages and limits.
-- **Linear** gets one ticket per feature: in progress, in review, then done only after you approve. This adds about three short agent sessions per feature.
+### 4. What you do while it runs
+
+| The loop | You |
+| --- | --- |
+| **Shows a plan.** Each requirement quotes your words and says how it will be proven. A second agent looks for gaps. | Ask, "If all of this passes, do I have what I wanted?" Read the commands too, because they run on your computer. Type `yes`, or say what to change. |
+| **Checks plugins.** Building doesn't start until each planned plugin works. | Type `yes` to run the connect commands, or `skip` to build without it. |
+| **Builds a feature.** One agent writes tests, which must fail first and are then locked. Another builds, the program runs the checks, and a third reviews. | Wait. |
+| **Asks you to try it.** | Use it yourself. Type `yes`, or say what you saw and what you expected: "The tank keeps sliding after I let go; it should stop." |
+| **Gets stuck** after three fixes for one error, or eight for a feature. | Say what to try next, or press Enter to stop. |
+| **Finishes.** It checks the whole product, writes a walkthrough, and offers a pull request. | Read the walkthrough, then see step 5. |
+
+### 5. When it finishes
+
+1. Read `docs/WALKTHROUGH.md`. It has an architecture diagram, the build stages, known limits, and interview questions to practise.
+2. Type `yes` if you want a pull request. If the project isn't on GitHub, the loop creates a private repo first.
+3. Review the pull request and **merge it yourself**. The loop never merges.
+4. Deploy it yourself. The loop doesn't do this yet.
+
+### If something goes wrong
+
+| Problem | What to do |
+| --- | --- |
+| You hit a usage limit or closed the terminal | Run the same script with only `--resume`, from the product's folder |
+| "Commit or stash your changes first" | Commit your own edits, then run it again |
+| "Your approval is needed" | You're running it through an agent. Use your own terminal |
+| A plugin won't connect | Type `skip`, or press Enter to stop, fix it and `--resume` |
+| You want to see what each agent was told | Look in `.git/loop-build/agents` in the product's folder |
+
+### Plugins
+
+- **Notion:** a project page with the architecture diagram, main parts, build stages and limits.
+- **Linear:** one ticket per feature: in progress, in review, then done only after you approve. This adds about three short agent sessions per feature.
 - **Others**, such as Context7 or Playwright, are available to the agents that build, test and review.
 
-It stops after three fixes for the same error or eight for a feature, and asks you what to do. If you hit a usage limit or close the terminal, continue with `--resume`. Work stays on its own Git branch until you say yes to pushing it.
+Each feature uses at least three agent sessions, so start with a small version if you're close to your usage limit.
 
-Already have a project and want to work in chat instead? Use the [Claude Code loop gate](README-CLAUDE.md#loop-gate).
+Prefer to work in a normal chat? Use the [Claude Code loop gate](README-CLAUDE.md#loop-gate).
 
 ## Pick a team for your product
+
+This applies to normal chats. The build runner always uses its own planner, auditor, tester, developer, debugger and reviewer.
 
 You don't need all ten roles every time. Start with the core three and add specialists when the product calls for them.
 

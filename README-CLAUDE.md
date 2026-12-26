@@ -1,6 +1,12 @@
 # Claude Code setup
 
-To add the loop to your own project, follow the [quick start](README.md#quick-start). To try this repo itself:
+To have a program run the whole build, follow [How to use it](README.md#how-to-use-it). This page is for working in a normal Claude Code chat.
+
+To add the chat setup to your own project, clone this repo next to it, open Claude Code in your project, and ask:
+
+> Copy `CLAUDE.md`, `AGENTS.md`, `HANDOFFS.md`, `.claude/` and `scripts/loop.py` from `../loop-engineering` into this repo. Merge with anything already here; don't overwrite it. Show me the changes.
+
+Then start a new session. To try this repo itself:
 
 ```sh
 git clone https://github.com/AkashPolineni/loop-engineering.git
