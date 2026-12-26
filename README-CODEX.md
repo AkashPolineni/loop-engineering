@@ -1,6 +1,6 @@
 # Codex setup
 
-Codex uses the same roles, skills and handoff rules as Claude Code. **It does not have the loop gate yet**, so retry limits and review are instructions rather than enforced.
+Codex uses the same roles, skills and handoff rules as Claude Code. **To have the loop enforced, use the [build runner](README.md#quick-start).** In a normal Codex chat, retry limits and review are only instructions.
 
 ## Set up your project
 

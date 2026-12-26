@@ -30,23 +30,47 @@ It also includes ten specialist roles, reusable skills, and optional [Notion, Li
 
 ## Quick start
 
-You need Git, Python 3 and [Claude Code](README-CLAUDE.md) on macOS or Linux.
+You need Git, Python 3, and [Codex](README-CODEX.md) or [Claude Code](README-CLAUDE.md) signed in, on macOS or Linux.
 
-1. Clone this repo next to your project:
+```sh
+git clone https://github.com/AkashPolineni/loop-engineering.git
+mkdir my-game && cd my-game
+python3 ../loop-engineering/scripts/build.py "a two-player tank game for the browser" --agent codex
+```
 
-   ```sh
-   git clone https://github.com/AkashPolineni/loop-engineering.git
-   ```
+Run it in your own terminal, not inside an agent chat. For a hackathon or client brief, pass the original text and anything you won't allow:
 
-2. Open Claude Code in **your project** and ask:
+```sh
+python3 ../loop-engineering/scripts/build.py --brief brief.md --limit "no paid API" --agent claude
+```
 
-   > Copy `CLAUDE.md`, `AGENTS.md`, `HANDOFFS.md`, `.claude/` and `scripts/loop.py` from `../loop-engineering` into this repo. Merge with anything already here; don't overwrite it. Show me the changes.
+A program runs the loop, so the agent can't skip a step:
 
-3. Start a new session, then describe what you want:
+1. **Plan.** Every requirement must quote your words and say how it will be proven. A second agent looks for anything missing.
+2. **You approve** the plan and the commands it will run. If a limit breaks a requirement, you see the conflict here.
+3. **For each feature:** one agent writes tests, which must fail first. They are then locked. Another agent builds, the program runs the checks, and a third agent reviews against your words.
+4. **You try each feature.** Say what's wrong and it becomes the next thing to fix.
+5. **Final check** of the whole product against your words.
+6. **Walkthrough.** You get `docs/WALKTHROUGH.md` with an architecture diagram, the build stages from Git, known limits and practice questions.
+7. **Pull request.** It asks before pushing anything. You read the pull request and merge it yourself.
 
-   > Use the loop to build [your idea]. Propose the scope, checks and roles first, and wait for my approval.
+### Plugins must work before the build starts
 
-You approve the scope and the start command. The loop takes it from there.
+Name the ones you want with `--use`, or let the plan suggest them:
+
+```sh
+python3 ../loop-engineering/scripts/build.py --brief brief.md --use notion --use linear
+```
+
+If a plugin is missing, the build stops and shows the commands to connect it; type `yes` to run them. The runner then makes one real read to prove it works. You can type `skip`, and the skip is recorded.
+
+- **Notion** gets a page with the architecture diagram, build stages and limits.
+- **Linear** gets one ticket per feature: in progress, in review, then done only after you approve. This adds about three short agent sessions per feature.
+- **Others**, such as Context7 or Playwright, are available to the agents that build, test and review.
+
+It stops after three fixes for the same error or eight for a feature, and asks you what to do. If you hit a usage limit or close the terminal, continue with `--resume`. Work stays on its own Git branch until you say yes to pushing it.
+
+Already have a project and want to work in chat instead? Use the [Claude Code loop gate](README-CLAUDE.md#loop-gate).
 
 ## Pick a team for your product
 
@@ -66,7 +90,7 @@ For example, an AI X-ray detection tool would use the core three plus researcher
 
 ## Status
 
-The loop gate has automated tests on simulated input and works in Claude Code only. In [Codex](README-CODEX.md), the same roles and limits are written instructions, not enforced. There are no benchmark results yet, so there is no measured claim that it beats a single agent. See [how to try it](TESTING.md).
+The build runner works with Codex and Claude Code. It has automated tests with stand-in agents, but it has not yet built a real product. Agents can still write weak tests or miss a problem in review, so try each feature yourself. It opens a pull request but does not deploy the product. In a normal chat, only Claude Code has a gate; Codex chats rely on written instructions. There are no benchmark results yet, so there is no measured claim that it beats a single agent. See [how to try it](TESTING.md).
 
 ## More
 

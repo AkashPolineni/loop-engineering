@@ -8,6 +8,7 @@
 | A role | `.claude/agents/<role>.md` **and** `.codex/agents/<role>.toml` |
 | A skill | `.agents/skills/<skill>/SKILL.md`, then run `python3 scripts/sync_skills.py`. Never edit `.claude/skills/` by hand |
 | Loop limits and gate | `scripts/loop.py`, with tests in `tests/test_loop.py` |
+| Build runner | `scripts/build.py` and `scripts/plugins.py`, with tests in `tests/test_build.py` |
 | Hooks and approval prompts | `.claude/settings.json` |
 | Handoff format | `HANDOFFS.md` |
 | Codex worker limit | `.codex/config.toml` |
