@@ -1,6 +1,6 @@
 # Handoff contract
 
-This file defines the shared handoff format. It is a stable reference, not a task log or shared scratchpad. Keep task handoffs in the coordinator's task message or current tracker. Durable project state belongs in one dedicated Notion page per project; Git is authoritative for code, branches, commits, diffs, and checks. Notion summarizes verified state and links to Git evidence instead of duplicating task logs or code history.
+This file defines the shared handoff format. It is a stable reference, not a task log or shared scratchpad. Keep task handoffs in the coordinator's task message or current tracker. Git is authoritative for code, branches, commits, diffs, and checks. Optional Notion pages and Linear tickets link to Git evidence instead of duplicating it.
 
 Keep packets concise. Use only fields that apply; omit empty boilerplate.
 
@@ -10,7 +10,7 @@ Include the information the receiving agent needs:
 
 - Objective, acceptance criteria, and link to the confirmed scope and PRD or requirements revision. Include relevant requirement and feature IDs when present.
 - Relevant context and evidence.
-- Constraints and dependencies, including the applicable time, retry, and token limits. Routine work defaults to 30 minutes and up to three fix-and-recheck tries for the same failure.
+- Constraints and dependencies, including the applicable time, retry, and token limits. Routine work defaults to 30 minutes and up to three fix-and-recheck tries for the same failure, with eight for the feature.
 - Owner, branch, dedicated worktree path, owned files, and expected output.
 - Next checkpoint.
 
