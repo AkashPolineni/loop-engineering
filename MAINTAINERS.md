@@ -52,6 +52,8 @@ PRD.md                            Loop Engineering requirements and pilot follow
 .agents/skills/*/SKILL.md         Codex reusable workflows
 .claude/agents/*.md               Ten Claude Code role definitions
 .claude/skills/*/SKILL.md         Claude Code reusable workflows
+.claude/settings.json             Claude Code hooks that run the loop gate
+scripts/loop.py                   Loop gate: checks, retry limits, review gate
 ```
 
 Skills describe reusable workflows that roles can invoke; they are not one private skill file per agent. The same authored skills are mirrored in both platform folders. Edit `.agents/skills/`, then run `python3 scripts/sync_skills.py` to update `.claude/skills/`. CI fails if they differ.
@@ -90,8 +92,8 @@ For a team workflow, keep shared setup inside the target project repository and 
 - For this pilot, choose **Local** so you can inspect state and approve the proposed task before any worktree or file changes. After you approve the task, have Codex create/use that task's dedicated worktree. Use the app's **Worktree** environment for a task when the scope is already approved and you want Codex to create its isolated checkout at chat start.
 - The project files must be inside the primary application repo. Attaching the Loop Engineering repo as a secondary folder gives it as reference material, but Codex does not automatically discover its agent/config files from a secondary folder. Merge/copy the shared files into the application repo root first.
 - A regular ChatGPT Project is different from a Codex project: for coding against local files, switch to **Codex** in the desktop app. For **Cloud**, make sure the target GitHub repo contains the shared setup files; local files in your computer's `~/.codex` are not part of the remote cloud environment.
-- To use the workflow on an application, add or merge the shared files into the **root of that application's repo**: `AGENTS.md`, `.codex/`, and `.agents/`; include `HANDOFFS.md` and `ROLE-SKILL-MAP.md` if the team will use them. Preserve and merge any files the application repo already has.
-- If the team also uses Claude Code, bring over the matching `CLAUDE.md`, `.claude/agents/`, and `.claude/skills/` files too. These are separate Claude Code files.
+- To use the workflow on an application, add or merge the shared files into the **root of that application's repo**: `AGENTS.md`, `HANDOFFS.md`, `.codex/`, and `.agents/`; `ROLE-SKILL-MAP.md` is optional. Preserve and merge any files the application repo already has.
+- If the team also uses Claude Code, bring over the matching `CLAUDE.md`, `.claude/`, and `scripts/loop.py` files too. These are separate Claude Code files.
 - Then open the application repo itself in Codex or launch Codex from its root. Run the [integration test](TESTING.md#integration-test-prompt), then the [pilot](TESTING.md#pilot-prompt) there with one small task. The pilot pauses for approval before creating a worktree or editing files.
 - Don't nest the application repo inside `loop-engineering` and expect its agent setup to load automatically. The setup must be at the root of the repo Codex is working in, or installed in that user's Codex-home locations.
 
